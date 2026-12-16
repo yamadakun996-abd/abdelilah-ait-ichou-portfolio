@@ -1,0 +1,25 @@
+/* Points de rupture. Les propriétés logiques (inline-start/end) rendent ces règles valides en LTR comme en RTL. */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 2rem; }
+  .portrait { max-width: 320px; width: 100%; margin-inline: auto; order: -1; }
+  .two, .two.eq, .grid, .timeline { grid-template-columns: 1fr; }
+  .timeline { gap: .4rem; }
+  section { padding: 4rem 0; }
+  .burger { display: flex; margin-inline-start: auto; }
+  .langs { order: 3; }
+  .menu { display: none; position: absolute; top: 100%; inset-inline: 0; flex-direction: column; background: var(--bg2); padding: .8rem 1rem; border-bottom: 1px solid var(--line); margin: 0; }
+  .menu.open { display: flex; }
+  .menu a { padding: .8rem; }
+  .menu a::after { display: none; }
+  .menu a.on { color: var(--cyan); }
+  .langs button { min-height: 44px; }
+}
+@media (max-width: 480px) {
+  .wrap { padding-inline: 1.1rem; }
+  .nav { gap: .6rem; padding-inline: 1rem; }
+  .langs button { padding-inline: .6rem; }
+  .m { padding: 1.2rem; }
+  .gallery .thumb { height: 150px; }
+  .actions .btn { flex: 1 1 100%; }
+  .hero { padding-inline: 1.1rem; }
+}

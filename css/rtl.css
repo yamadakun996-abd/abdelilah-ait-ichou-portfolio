@@ -1,0 +1,11 @@
+/* Ajustements propres à l'arabe (dir="rtl"). Le reste de la mise en page utilise des propriétés logiques. */
+html[dir="rtl"] body { line-height: 1.85; letter-spacing: 0; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; line-height: 1.4; }
+html[dir="rtl"] .hero-text h1 { line-height: 1.25; }
+html[dir="rtl"] .orbits { animation-direction: reverse; }
+html[dir="rtl"] .role, html[dir="rtl"] .menu a, html[dir="rtl"] .initials { letter-spacing: 0; }
+/* E-mail et téléphone restent lisibles de gauche à droite dans une page arabe. */
+html[dir="rtl"] .contact-list a, html[dir="rtl"] #cLoc { unicode-bidi: isolate; }
+html[dir="rtl"] #cEmail, html[dir="rtl"] #cPhone { direction: ltr; display: inline-block; }
+html[dir="rtl"] input[type="email"] { direction: ltr; text-align: right; }
+html[dir="rtl"] input[type="email"]::placeholder { text-align: right; }
