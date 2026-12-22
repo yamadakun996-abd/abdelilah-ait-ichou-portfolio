@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="fr" dir="ltr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,32 +15,34 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ar_MA">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Abdelilah Ait Ichou — Développeur web Full-Stack">
 <meta name="twitter:description" content="Applications métier, plateformes éducatives et expériences 3D interactives.">
-<!-- SITE-URL:BEGIN -->
-<!-- Vide tant que l'URL de production n'est pas connue. Renseignez-la avec : node tools/apply-site-url.mjs https://votre-domaine (voir README). -->
-<!-- SITE-URL:END -->
+<link rel="canonical" href="https://abdelilah.yamadakun996.workers.dev/">
+<meta property="og:url" content="https://abdelilah.yamadakun996.workers.dev/">
+<meta property="og:image" content="https://abdelilah.yamadakun996.workers.dev/assets/images/og-image.png">
+<meta property="og:image:alt" content="Abdelilah Ait Ichou — Full-Stack Web Developer">
+<meta name="twitter:image" content="https://abdelilah.yamadakun996.workers.dev/assets/images/og-image.png">
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet" href="css/rtl.css">
+<script>document.documentElement.className="js"</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Abdelilah Ait Ichou","jobTitle":"Full-Stack Web Developer","knowsAbout":["HTML","CSS","JavaScript","Python","Flask","SQL","Three.js"],"email":"mailto:aitichouabdelilah86@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Tétouan","addressCountry":"MA"}}
 </script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#home" aria-label="AAI — Abdelilah Ait Ichou">AAI</a>
-  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="aria.menu" aria-label="Menu"><span></span><span></span></button>
+  <a class="brand" href="#home" aria-label="AA/I — Abdelilah Ait Ichou">AA<span>/</span>I</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="aria.menu" aria-label="Menu"><i></i><b data-i18n="nav.menu">Menu</b></button>
   <nav id="menu" class="menu" data-i18n-aria="aria.mainNav" aria-label="Navigation principale">
     <a href="#home" data-i18n="nav.home">Accueil</a>
     <a href="#about" data-i18n="nav.about">À propos</a>
+    <a href="#projects" data-i18n="nav.projects">Projets</a>
     <a href="#skills" data-i18n="nav.skills">Compétences</a>
     <a href="#experience" data-i18n="nav.exp">Expérience</a>
-    <a href="#projects" data-i18n="nav.projects">Projets</a>
     <a href="#education" data-i18n="nav.edu">Formation</a>
     <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
@@ -66,30 +68,49 @@
 </div></noscript>
 
 <section id="home" class="hero" aria-labelledby="heroTitle">
-  <div class="hero-text">
-    <p class="role" data-i18n="hero.role"></p>
-    <h1 id="heroTitle">Abdelilah<br>Ait Ichou</h1>
-    <p class="tagline" data-i18n="hero.tagline"></p>
-    <p class="intro" data-i18n="hero.intro"></p>
-    <p class="hero-meta" data-i18n="hero.meta"></p>
-    <div class="actions">
-      <a class="btn primary" href="#projects" data-i18n="hero.cta1"></a>
-      <a class="btn" id="cvBtn" href="assets/cv/Abdelilah_Ait_Ichou_CV.pdf" download hidden data-i18n="hero.cta2"></a>
-      <a class="btn" href="#contact" data-i18n="hero.cta3"></a>
+  <div class="hero-main">
+    <p class="role" data-i18n="hero.role">Développeur web Full-Stack</p>
+    <h1 id="heroTitle"><span><b>Abdelilah</b></span><span><b>Ait Ichou</b></span></h1>
+    <div class="hero-row">
+      <div><p class="tagline" data-i18n="hero.tagline">Construire des solutions numériques avec du code, de la créativité et de la technologie.</p></div>
+      <div><p class="intro" data-i18n="hero.intro">Étudiant en Informatique et Développement Digital (IDD) et développeur Full-Stack indépendant, je crée des applications web pratiques, fonctionnelles et soignées : outils métier, plateformes éducatives et expériences 3D.</p>
+      <div class="actions" style="margin-top:1.2rem">
+        <a class="btn primary" href="#projects" data-i18n="hero.cta1">Découvrir mes projets</a>
+        <a class="btn" id="cvBtn" href="assets/cv/Abdelilah_Ait_Ichou_CV.pdf" download hidden data-i18n="hero.cta2">Télécharger le CV</a>
+        <a class="btn" href="#contact" data-i18n="hero.cta3">Me contacter</a>
+      </div></div>
     </div>
   </div>
+  <p class="hero-coord" aria-hidden="true"><i></i><span dir="ltr">35.5889° N · 5.3626° W</span></p>
+  <p class="hero-meta"><span data-i18n="hero.meta">Tétouan, Maroc · Étudiant en IDD à l'EST Tétouan</span><span>HTML · CSS · JavaScript · Python · Flask · SQL · Three.js</span></p>
   <div class="portrait">
     <svg class="orbits" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><ellipse cx="200" cy="200" rx="190" ry="70" transform="rotate(-24 200 200)"/><ellipse cx="200" cy="200" rx="190" ry="70" transform="rotate(36 200 200)"/><ellipse cx="200" cy="200" rx="190" ry="70" transform="rotate(96 200 200)"/></svg>
     <div class="frame"><img id="portraitImg" alt="" width="320" height="400" hidden decoding="async"><span class="initials" id="initials" aria-hidden="true">AAI</span></div>
   </div>
 </section>
 
+
+<div class="band" aria-hidden="false">
+  <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+  <ul class="stats wrap" id="stats">
+    <li><b data-count="0" id="stProjects">0</b><span data-i18n="stats.projects"></span></li>
+    <li><b data-count="0" id="stTechs">0</b><span data-i18n="stats.techs"></span></li>
+    <li><b data-count="3" id="stLangs">0</b><span data-i18n="stats.langs"></span></li>
+  </ul>
+</div>
 <section id="about" aria-labelledby="aboutTitle"><div class="wrap">
   <h2 id="aboutTitle" data-i18n="about.title"></h2>
   <div class="two"><div><p data-i18n="about.p1"></p><p data-i18n="about.p2"></p></div><ul class="chips" id="interests"></ul></div>
 </div></section>
-
+<section id="projects" aria-labelledby="projTitle"><div class="wrap">
+  <h2 id="projTitle" data-i18n="projects.title"></h2>
+  <p class="lead" data-i18n="projects.lead"></p>
+  <div class="filters" id="filters" role="group" data-i18n-aria="aria.filters" aria-label="Filtrer les projets"></div>
+  <p class="sr-only" id="projCount" role="status" aria-live="polite"></p>
+  <div class="grid" id="projGrid"></div>
+</div></section>
 <section id="skills" aria-labelledby="skillsTitle"><div class="wrap"><h2 id="skillsTitle" data-i18n="skills.title"></h2><div class="skills" id="skillsGrid"></div></div></section>
+
 
 <section id="experience" aria-labelledby="expTitle"><div class="wrap"><h2 id="expTitle" data-i18n="exp.title"></h2>
   <article class="timeline">
@@ -104,13 +125,6 @@
   </article>
 </div></section>
 
-<section id="projects" aria-labelledby="projTitle"><div class="wrap">
-  <h2 id="projTitle" data-i18n="projects.title"></h2>
-  <p class="lead" data-i18n="projects.lead"></p>
-  <div class="filters" id="filters" role="group" data-i18n-aria="aria.filters" aria-label="Filtrer les projets"></div>
-  <p class="sr-only" id="projCount" role="status" aria-live="polite"></p>
-  <div class="grid" id="projGrid"></div>
-</div></section>
 
 <section id="education" aria-labelledby="eduTitle"><div class="wrap">
   <h2 id="eduTitle" data-i18n="edu.title"></h2>
@@ -123,6 +137,10 @@
   <div class="two">
     <div>
       <p data-i18n="contact.lead"></p>
+            <a class="cvcard" id="cvCard" href="assets/cv/Abdelilah_Ait_Ichou_CV.pdf" download hidden>
+        <img id="cvImg" src="assets/images/cv-preview.webp" width="497" height="702" alt="" loading="lazy" decoding="async">
+        <span><b data-i18n="cv.title"></b><small data-i18n="cv.meta"></small></span>
+      </a>
       <ul class="contact-list">
         <li><span data-i18n="contact.email"></span><a id="cEmail" href="mailto:aitichouabdelilah86@gmail.com">aitichouabdelilah86@gmail.com</a></li>
         <li><span data-i18n="contact.phone"></span><a id="cPhone" href="tel:+212621777129">+212 621 777 129</a></li>
@@ -159,5 +177,6 @@
 <script src="js/translations.js"></script>
 <script src="js/projects.js"></script>
 <script src="js/main.js"></script>
+<script src="js/fx.js" defer></script>
 </body>
 </html>

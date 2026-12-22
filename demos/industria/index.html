@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INDUSTRIA — The Future of Manufacturing</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#F3F5F7;--pp:#FFFFFF;--sd:#C5D0DC;--gr:#121D2B;--ch:#182638;--tc:#2C6190;--sg:#5E8FA8;--sb:#4A6A86;--br:#79C5D5;--rd:#A63D2F;--ln:#CDD6E0}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.45 Inter,system-ui,sans-serif;background:var(--iv);color:var(--gr);display:flex}
+h1,h2,h3{font-family:Manrope,sans-serif;margin:0}.m{font-family:'IBM Plex Mono',monospace;font-size:12.5px}
+nav{width:216px;background:var(--gr);color:#CDD6E0;display:flex;flex-direction:column;padding:18px 0;flex:none}
+.brand{font:800 17px Manrope;letter-spacing:.18em;color:#F3F5F7;padding:0 20px}.brand small{display:block;font:400 10px Inter;letter-spacing:.08em;color:var(--sg);margin-top:3px}
+nav button{all:unset;cursor:pointer;padding:9px 20px;border-left:3px solid transparent;display:block;color:#AAB5C2}
+nav button:hover{background:var(--ch)}nav button.on{border-left-color:var(--tc);background:var(--ch);color:#fff}
+nav button:focus-visible,.b:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sb);outline-offset:2px}
+.sp{flex:1}.fac{padding:12px 20px;font-size:11px;color:var(--sg);border-top:1px solid var(--ch);margin-top:12px}
+main{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column}
+header{display:flex;gap:14px;align-items:flex-end;padding:20px 28px 12px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+header .t{flex:1}header .bc{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sb)}header h1{font-size:26px}
+#view{padding:20px 28px 40px}
+.b{cursor:pointer;border:1px solid var(--gr);background:transparent;padding:6px 12px;font:500 13px Inter;color:var(--gr)}
+.b:hover{background:var(--sd)}.b.p{background:var(--tc);border-color:var(--tc);color:#fff}.b.p:hover{background:#2C6190}.b.s{padding:3px 8px;font-size:12px}
+input,select{font:13px Inter;padding:6px 8px;border:1px solid var(--ln);background:var(--pp);color:var(--gr)}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:2px solid var(--gr);border-bottom:1px solid var(--ln);margin-bottom:22px}
+.kp div{padding:12px 14px 12px 0}.kp b{display:block;font:700 26px Manrope}.kp span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#4A5A6C}.kp i{font-size:11px;color:var(--sb);font-style:normal}
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}.tw{display:grid;grid-template-columns:1fr 300px;gap:0;border:1px solid var(--ln)}
+@media(max-width:900px){.g2,.tw{grid-template-columns:1fr}}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;border-bottom:1px solid var(--gr);padding-bottom:6px;margin:0 0 10px}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%}th{font:600 11px Inter;text-transform:uppercase;letter-spacing:.06em;text-align:left;color:#4A5A6C;border-bottom:1px solid var(--gr);padding:6px 8px;white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}tr:hover td{background:var(--pp)}.r{text-align:right}
+.st{display:inline-block;padding:1px 7px;font-size:11.5px;font-weight:600;border:1px solid}
+.run{color:#4f5c4c;background:#DFE6EE;border-color:var(--sg)}.idle{color:#4d5f66;background:#dde4e6;border-color:var(--sb)}.warn{color:#7a5a17;background:#DCEEF2;border-color:var(--br)}.crit{color:#fff;background:var(--rd);border-color:var(--rd)}.maint{color:#fff;background:var(--ch);border-color:var(--ch)}
+.bar{height:6px;background:var(--sd);width:90px;display:inline-block;vertical-align:middle}.bar i{display:block;height:100%;background:var(--sb)}
+.tool{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap;align-items:center}.note{font-size:11.5px;color:#4A5A6C}.sim{color:var(--tc);font:500 11px 'IBM Plex Mono'}
+#cv{height:520px;position:relative;background:var(--pp)}#cv canvas{display:block;width:100%;height:100%;touch-action:none}
+.insp{padding:16px;border-left:1px solid var(--ln);background:var(--pp)}.insp dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0}.insp dt{color:#4A5A6C}.insp dd{margin:0;text-align:right}
+dialog{border:1px solid var(--gr);background:var(--pp);padding:20px;min-width:300px;max-width:92vw}dialog::backdrop{background:#0D142088}
+dialog label{display:block;margin:8px 0;font-size:12px;font-weight:600}dialog input,dialog select{display:block;width:100%;margin-top:3px}.er{color:var(--rd);font-size:12px;min-height:16px}
+#toast{position:fixed;right:20px;bottom:20px;display:grid;gap:6px;z-index:9}#toast div{background:var(--gr);color:#fff;padding:8px 14px;border-left:4px solid var(--tc)}
+
+nav.col{width:56px}nav.col .brand small,nav.col button span,nav.col .fac{display:none}nav.col .brand{font-size:10px;padding:0 6px}nav.col button{padding-left:14px}
+.ic{display:inline-block;width:28px;font:600 11px 'IBM Plex Mono';color:var(--br)}
+#toast .b{color:#fff;border-color:#fff;margin-left:8px}#toast .b:hover{background:var(--ch)}
+#sf label{font-size:12px;font-weight:600}#sf input,#sf select{display:block;width:100%;margin-top:3px}
+th[aria-sort=ascending]::after{content:' ↑'}th[aria-sort=descending]::after{content:' ↓'}
+.fac select{width:100%;margin-top:4px;background:var(--ch);color:#fff;border-color:var(--ch)}
+
+@keyframes vin{from{opacity:0;transform:translateY(4px)}}#view.in{animation:vin .18s ease-out}
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px}
+h1{letter-spacing:-.02em}.dek{margin:var(--s1) 0 0;color:#4A5A6C;font-size:13px;max-width:60ch}
+.gl{font:600 10px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--sg);padding:14px 20px 4px}nav.col .gl{display:none}
+svg.ic{width:18px;height:18px;margin-right:10px;vertical-align:-4px;color:var(--br)}nav.col svg.ic{margin-right:0}
+table,.kp b{font-variant-numeric:tabular-nums}th:focus-visible{outline:2px solid var(--sb)}
+@media(max-width:800px){td:first-child,th:first-child{position:sticky;left:0;background:var(--iv)}tr:hover td:first-child{background:var(--pp)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header .bc,.kp i{color:#4a5e66}.sim{color:#2C6190}.note{color:#555950}.b.p{background:#2C6190;border-color:#2C6190}.b.p:hover{background:#8d4122}
+.skip{position:absolute;left:-999px;top:0;background:#2C6190;color:#fff;padding:8px 12px;z-index:50}.skip:focus{left:8px;top:8px}
+#scrim{display:none;position:fixed;inset:0;background:#25282399;z-index:15}
+@media(max-width:800px){
+body{display:block}main{height:100%}
+nav{position:fixed;top:0;bottom:0;left:0;width:272px;z-index:20;transform:translateX(-102%);transition:transform .2s;overflow-y:auto}
+nav.open{transform:none}nav.open+#scrim{display:block}
+nav.col{width:272px}nav.col .brand small,nav.col .gl,nav.col .fac{display:block}nav.col button span{display:inline}nav.col .brand{font-size:17px;padding:0 20px}nav.col button{padding-left:20px}nav.col svg.ic{margin-right:10px}
+header{padding:12px 14px 10px;gap:8px}header h1{font-size:21px}header .t{flex:1 1 calc(100% - 60px)}.dek{display:none}header>.b{padding:6px 10px;font-size:12px}#simlab{width:100%;order:9}
+#view{padding:14px 14px 32px}.kp{grid-template-columns:repeat(2,1fr)}.kp b{font-size:22px}
+#cv{height:340px}.tool{gap:6px}td,th{padding:6px}.insp{border-left:0;border-top:1px solid var(--ln)}}
+@media print{nav,header,.tool,#toast{display:none!important}body{display:block;background:#fff}main{overflow:visible}#view{padding:0}}
+
+:root{--r:8px;--sh:0 1px 2px #0002,0 6px 18px #0001}
+.kp{border:0;gap:12px}.kp div{background:var(--pp);border:1px solid var(--ln);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}
+.tw{box-shadow:var(--sh);overflow:hidden;border-radius:var(--r)}.b,input,select,dialog{border-radius:6px}.st{border-radius:999px}
+.note,.dek,th,.kp span{font-size:12px}
+.hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.hc{cursor:pointer;padding:10px;border-radius:var(--r);border-width:1px;border-style:solid;display:flex;justify-content:space-between;align-items:center;font:500 12px 'IBM Plex Mono'}.hc span{font:700 20px Manrope}
+[data-theme=dark]{--iv:#0D1420;--pp:#121D2B;--sd:#2A3A50;--gr:#F3F5F7;--ch:#182638;--ln:#2A3A50;color-scheme:dark}
+[data-theme=dark] nav{background:#11130f}[data-theme=dark] nav button{color:#AAB5C2}[data-theme=dark] nav button.on{color:#fff}
+[data-theme=dark] .note,[data-theme=dark] .dek,[data-theme=dark] th,[data-theme=dark] .kp span{color:#AAB5C2}
+[data-theme=dark] #toast div,[data-theme=dark] #tip{background:#F3F5F7;color:#0D1420}
+[data-theme=dark] .run{color:#D3E9EE;background:#2d3a2b}[data-theme=dark] .idle{color:#bcd0d6;background:#27353a}[data-theme=dark] .warn{color:#DCEEF2;background:#40361b}
+[data-theme=dark] .b.p{color:#fff}[data-theme=dark] #toast .b{color:#0D1420;border-color:#0D1420}
+
+@media print{nav,header .b,#toast,.tool,dialog{display:none!important}main{overflow:visible}body{display:block;background:#fff}}
+header .b{padding:5px 9px;font-size:12px}
+[dir=rtl] th{text-align:right}[dir=rtl] .r{text-align:left}[dir=rtl] nav button{border-left:0;border-right:3px solid transparent}[dir=rtl] nav button.on{border-right-color:var(--tc)}[dir=rtl] .insp{border-left:0;border-right:1px solid var(--ln)}[dir=rtl] .insp dd{text-align:left}
+.lg label{display:grid;gap:4px;font-weight:600;font-size:12px}
+</style></head><body><a class="skip" href="#view">Skip to content</a>
+<nav aria-label="Main"><div class="brand"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:8px"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="#2C6190" stroke-width="2"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" stroke="#79C5D5" stroke-width="1.5"/></svg>INDUSTRIA<small>The Future of Manufacturing</small></div><div style="height:18px"></div><div id="nv"></div><div class="sp"></div><div class="fac"><label for="pl">FACTORY</label><select id="pl"><option value="1">Plant 01 · Tétouan</option><option value="2">Plant 02 · Fès</option></select></div></nav><div id="scrim"></div>
+<main id="main"><header><button class="b tg" id="tg" aria-label="Toggle sidebar">☰</button><div class="t"><div class="bc" id="bc"></div><h1 id="ti"></h1><p class="dek" id="dk"></p></div>
+<button class="b" id="srch">Search · Ctrl+K</button><button class="b" id="bell">Alerts <span class="m" id="bn">0</span></button><span class="sim" id="simlab"></span><button class="b" id="sb"></button><button class="b" id="usr"></button><button class="b" id="lng">عربي</button><button class="b" id="thm">Dark mode</button><button class="b" id="rs">Reset demo data</button></header>
+<div id="view" tabindex="-1"></div></main><div id="toast" role="status"></div><dialog id="dg"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let PLANT=(()=>{try{return localStorage.getItem('industria.plant')==='2'?'2':'1'}catch(e){return'1'}})();const keyOf=()=>'industria.v1'+(PLANT==='2'?'.p2':'');
+const BOM={'Hydraulic Valve Body':{sku:'FG-VALVE',use:{'STL-304':2.4,'SEAL-12':2}},'Gear Housing':{sku:'FG-GEAR',use:{'STL-304':3.1,'BLT-M8':8}}};
+const demo=()=>({machines:[
+{id:'CNC-101',name:'CNC Milling Center',line:'L1',on:true,maint:false,util:82,temp:61,vib:2.1,hours:4120,last:3800},
+{id:'LTH-102',name:'CNC Lathe',line:'L1',on:true,maint:false,util:74,temp:58,vib:2.6,hours:5210,last:4900},
+{id:'WLD-103',name:'Robotic Welder',line:'L1',on:true,maint:false,util:66,temp:72,vib:3.4,hours:6890,last:6100},
+{id:'ASM-201',name:'Assembly Station A',line:'L2',on:true,maint:false,util:58,temp:42,vib:1.2,hours:2300,last:2200},
+{id:'PRS-202',name:'Hydraulic Press',line:'L2',on:true,maint:false,util:79,temp:69,vib:4.1,hours:7800,last:7050},
+{id:'CNV-203',name:'Main Conveyor',line:'L2',on:false,maint:false,util:0,temp:30,vib:0.8,hours:9100,last:8900},
+{id:'PKG-301',name:'Packaging Unit',line:'L3',on:true,maint:false,util:51,temp:38,vib:1.0,hours:1900,last:1700},
+{id:'LBL-302',name:'Labeling Unit',line:'L3',on:false,maint:false,util:0,temp:29,vib:0.6,hours:1400,last:1400}],
+mats:[{sku:'STL-304',name:'Steel bar 304',kind:'Raw',unit:'kg',qty:1800,min:500,cost:3.2,loc:'WH-A1',sup:'Maghreb Aciers'},
+{sku:'SEAL-12',name:'Seal kit 12mm',kind:'Component',unit:'pc',qty:900,min:300,cost:1.1,loc:'WH-B2',sup:'SealTech Fès'},
+{sku:'BLT-M8',name:'Bolt M8',kind:'Component',unit:'pc',qty:5000,min:2000,cost:.08,loc:'WH-B3',sup:'Boulonnerie Nord'},
+{sku:'FG-VALVE',name:'Hydraulic Valve Body',kind:'Finished',unit:'pc',qty:120,min:50,cost:38,loc:'WH-F1',sup:'—'},
+{sku:'FG-GEAR',name:'Gear Housing',kind:'Finished',unit:'pc',qty:80,min:40,cost:46,loc:'WH-F2',sup:'—'}],
+orders:[{id:'PO-1001',product:'Hydraulic Valve Body',qty:400,done:260,status:'In Progress',line:'L1'},
+{id:'PO-1002',product:'Gear Housing',qty:300,done:0,status:'Planned',line:'L2'},
+{id:'PO-1003',product:'Hydraulic Valve Body',qty:200,done:200,status:'Completed',line:'L1'}],
+wo:[{id:'WO-501',machine:'PRS-202',type:'Preventive',tech:'K. Amrani',status:'Open',note:'Hydraulic seal check'}],
+log:[{t:'Demo data initialised',w:Date.now()}],sel:'CNC-101',sim:true,v:2,seq:1004,wseq:502,pseq:2,qseq:2,nseq:1,insp:[{id:'QC-1',order:'PO-1003',result:'Pass',sample:50,defects:1,note:'Final inspection'}],ncr:[],pos:[{id:'PUR-1',sku:'STL-304',qty:1000,sup:'Maghreb Aciers',status:'Sent',days:5}]});
+function mkDemo(){const x=demo();if(PLANT==='2'){x.mats.forEach(m=>m.qty=Math.round(m.qty*.6));x.machines.forEach(m=>{m.hours+=1500;m.temp+=6})}x.hist=genHist();return x}
+function loadS(){let S;try{S=JSON.parse(localStorage.getItem(keyOf()))}catch(e){}
+if(!S||S.v!==2||!S.machines||!S.mats||!S.orders||!S.insp)S=mkDemo();
+S.hist=S.hist||genHist();if(!S.cust){S.cust=[{id:'CO-1',customer:'Atlas Hydraulique',product:'Hydraulic Valve Body',qty:150,due:'2026-12-28',status:'Open'},{id:'CO-2',customer:'Nord Engrenages',product:'Gear Housing',qty:120,due:'2027-01-05',status:'Open'}];S.cseq=3}S.set=S.set||{tw:75,tc:85,vw:4.5,vc:6,spd:1};S.seen=S.seen||{};return S}
+let S=loadS();
+class Store{static save(){try{localStorage.setItem(keyOf(),JSON.stringify(S))}catch(e){}}}
+const save=()=>Store.save();
+const toast=(m,undo)=>{const d=document.createElement('div');d.textContent=m;if(undo){const b=document.createElement('button');b.className='b s';b.textContent='Undo';b.onclick=()=>{undo();d.remove()};d.append(b)}$('#toast').append(d);setTimeout(()=>d.remove(),undo?6000:3000)};
+const log=t=>{const u=window.USER;S.log.unshift({t,w:Date.now(),u:u?u.n:'system',r:u?u.r:''});S.log=S.log.slice(0,200)};
+const mach=id=>S.machines.find(m=>m.id===id),mat=s=>S.mats.find(m=>m.sku===s);
+const status=m=>m.maint?'maint':!m.on?'idle':(m.temp>S.set.tc||m.vib>S.set.vc)?'crit':(m.temp>S.set.tw||m.vib>S.set.vw)?'warn':'run';
+const LAB={run:'● Operating',idle:'○ Idle',warn:'▲ Warning',crit:'■ Critical',maint:'⚙ Maintenance'};
+const pill=s=>`<span class="st ${s}">${LAB[s]}</span>`;
+function health(m){const r=[];let h=100,x;
+x=Math.max(0,m.temp-65)*1.2;if(x){h-=x;r.push(`Temp ${m.temp.toFixed(0)}°C above 65°C: −${x.toFixed(0)}`)}
+x=Math.max(0,m.vib-3)*6;if(x){h-=x;r.push(`Vibration ${m.vib.toFixed(1)} mm/s above 3.0: −${x.toFixed(0)}`)}
+x=Math.min(30,(m.hours-m.last)/25);if(x>2){h-=x;r.push(`${(m.hours-m.last).toFixed(0)} h since maintenance: −${x.toFixed(0)}`)}
+x=Math.max(0,m.util-85)*.5;if(x){h-=x;r.push(`Utilization above 85%: −${x.toFixed(0)}`)}
+return{h:Math.max(0,Math.round(h)),r}}
+function produce(o,n){n=Math.min(n,o.qty-o.done);const b=BOM[o.product];
+for(const k in b.use)n=Math.min(n,Math.floor(mat(k).qty/b.use[k]));
+if(n<=0)return 0;for(const k in b.use){mat(k).qty=+(mat(k).qty-b.use[k]*n).toFixed(2);(o.cons=o.cons||{})[k]=+((o.cons[k]||0)+b.use[k]*n).toFixed(2)}
+mat(b.sku).qty+=n;o.done+=n;if(o.done>=o.qty){o.status='Completed';log(o.id+' completed');toast(o.id+' completed')}return n}
+function tick(){if(!S.sim)return;for(let i=0;i<S.set.spd;i++)step();hist();save();updBell();refresh()}
+function step(){
+S.machines.forEach(m=>{const s=status(m);if(m.maint||!m.on){m.temp+=((m.maint?26:30)-m.temp)*.15;m.util=0;return}
+m.util=Math.max(30,Math.min(95,m.util+(Math.random()-.5)*4));m.temp+=((42+m.util*.4)-m.temp)*.2+(Math.random()-.5);
+m.vib=Math.max(.5,m.vib+(Math.random()-.5)*.2);m.hours+=.05});
+S.orders.filter(o=>o.status==='In Progress').forEach(o=>{
+{const k=S.machines.filter(m=>m.line===o.line&&m.on&&!m.maint&&status(m)!=='crit').reduce((a,m)=>a+m.util/100*2.5,0);if(k>0&&!produce(o,Math.max(1,Math.round(k))))o.stalled=true}});
+S.machines.forEach(m=>{const s=status(m);if(s==='crit'&&!m._c){m._c=1;log(m.id+' critical (simulated)');toast(m.id+' CRITICAL (simulated)')}if(s!=='crit')m._c=0});
+}
+class Simulation{static start(){Simulation.id=setInterval(tick,2000)}}
+Simulation.start();
+const NAV=[['ov','Overview'],['tw','Digital Twin'],['pr','Production'],['co','Customer Orders'],['ma','Machines'],['mt','Maintenance'],['iv','Inventory'],['qc','Quality'],['tr','Traceability'],['sc','Supply Chain'],['an','Analytics'],['rp','Reports'],['au','Audit Log'],['st','Settings']];
+const IC={ov:'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',tw:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',pr:'M3 8l9-4 9 4-9 4zM3 12l9 4 9-4M3 16l9 4 9-4',co:'M8 4h8v3H8zM6 5H5v16h14V5h-1M9 12h6M9 16h4',ma:'M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1',mt:'M15 4a4 4 0 00-3 5.5L4 17.5 6.5 20l8-8A4 4 0 0020 9l-2.5 2.5L15 9l2.5-2.5A4 4 0 0015 4z',iv:'M3 8l9-4 9 4v8l-9 4-9-4zM3 8l9 4 9-4M12 12v8',qc:'M12 3a9 9 0 100 18 9 9 0 000-18zM8 12l3 3 5-6',sc:'M2 7h11v9H2zM13 10h5l3 3v3h-8M6 18.5v.5M17 18.5v.5',an:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',tr:'M5 5h4v4H5zM15 5h4v4h-4zM10 15h4v4h-4zM7 9v3h10V9M12 12v3',au:'M6 3h8l4 4v14H6zM9 12h6M9 16h6',rp:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',st:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6'};
+function ico(k){return `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[k]}"/></svg>`}
+const GRP={ov:'Monitor',pr:'Operate',an:'Analyse',st:'System'};
+const DEK={ov:'Plant-wide performance, computed from live records.',tw:'Interactive factory floor linked to machine records.',pr:'Production orders and progress against plan.',co:'Customer demand feeding production and shipping.',ma:'Equipment status and simulated sensor readings.',mt:'Work orders and rule-based equipment health.',iv:'Materials, components and finished goods.',qc:'Inspections, defects and corrective actions.',tr:'Lot genealogy: materials in, quality and customers out.',au:'Who did what, and when (demo users, client-side).',sc:'Suppliers, purchase orders and receiving.',an:'Performance trends over a selectable period.',rp:'Printable reports from current records.',st:'Thresholds, simulation speed and data management.'};
+let V=NAV.some(n=>'#/'+n[0]===location.hash)?location.hash.slice(2):'ov',F={q:'',st:'',low:false},charts=[],raf=0;
+$('#nv').innerHTML=NAV.map(n=>(GRP[n[0]]?`<div class="gl">${GRP[n[0]]}</div>`:'')+`<button data-v="${n[0]}">${ico(n[0])}<span>${n[1]}</span></button>`).join('');
+$('#nv').onclick=e=>{const b=e.target.closest('button'),v=b&&b.dataset.v;if(v){V=v;document.querySelector('nav').classList.remove('open');render()}};
+$('#sb').onclick=()=>{S.sim=!S.sim;save();render()};
+$('#rs').onclick=()=>ask('Reset all data to the original demo?',()=>{S=mkDemo();save();render();toast('Demo data restored')});
+function ask(msg,ok){const d=$('#dg');d.innerHTML=`<p>${esc(msg)}</p><button class="b p" id="y">Confirm</button> <button class="b" id="n">Cancel</button>`;d.showModal();$('#y').onclick=()=>{d.close();ok()};$('#n').onclick=()=>d.close()}
+function form(title,fs,ok){const d=$('#dg');d.innerHTML=`<h2 style="font-size:18px">${esc(title)}</h2><form method="dialog" id="f">${fs.map(f=>`<label>${esc(f.l)}${f.o?`<select name="${f.k}">${f.o.map(o=>`<option${o==f.v?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input name="${f.k}" type="${f.t||'text'}" value="${esc(f.v??'')}" ${f.t==='number'?'step="any"':''} required>`}</label>`).join('')}<div class="er" id="er"></div><button class="b p">Save</button> <button type="button" class="b" id="n">Cancel</button></form>`;
+d.showModal();$('#n').onclick=()=>d.close();
+$('#f').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));const er=ok(v);if(er){$('#er').textContent=er;return}d.close();save();render()}}
+function csv(name,rows){const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click();toast('Exported '+name)}
+const val=()=>S.mats.reduce((a,m)=>a+m.qty*m.cost,0),n0=x=>Math.round(x).toLocaleString('en-US');
+function render(){cancelAnimationFrame(raf);if(T&&T.dispose){T.dispose();T=null}charts.forEach(c=>c.destroy());charts=[];
+document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.v===V);b.ariaCurrent=b.dataset.v===V?'page':null});
+if(location.hash!=='#/'+V)location.hash='#/'+V;const t=NAV.find(n=>n[0]===V)[1];$('#ti').textContent=t;$('#dk').textContent=DEK[V];$('#bc').textContent=(PLANT==='2'?'Plant 02 · Fès':'Plant 01 · Tétouan')+' / '+t;document.title=t+' — INDUSTRIA';
+$('#sb').textContent=S.sim?'Pause simulation':'Start simulation';$('#simlab').textContent=S.sim?'SIMULATED DATA · RUNNING':'SIMULATION PAUSED';
+$('#view').innerHTML=window._lh=MODULES[V].html();MODULES[V].mount();sortable();updBell();fx();trAll();applyRole()}
+function refresh(){if(V==='tw'){twSync();return}if(V==='an'||V==='rp')return;if(document.activeElement&&/INPUT|SELECT/.test(document.activeElement.tagName))return;if($('#dg').open)return;if(!['ov','ma','mt'].includes(V)&&MODULES[V].html()===window._lh)return;const mn=document.querySelector('main'),y=mn.scrollTop;render();mn.scrollTop=y}
+const after={};
+function ov(){const mm=S.machines,av=mm.filter(m=>!['maint','crit'].includes(status(m))).length,run=mm.filter(m=>m.on&&!m.maint),
+ut=run.length?run.reduce((a,m)=>a+m.util,0)/run.length:0,tot=S.orders.reduce((a,o)=>a+o.done,0),pl=S.orders.reduce((a,o)=>a+o.qty,0),
+al=mm.filter(m=>['warn','crit'].includes(status(m))).length+S.mats.filter(m=>m.qty<m.min).length,open=S.orders.filter(o=>o.status==='In Progress').length;
+const sm=S.insp.reduce((a,i)=>a+i.sample,0),df=S.insp.reduce((a,i)=>a+i.defects,0),qf=sm?1-df/sm:1,oee=(av/mm.length)*(ut/100)*qf;
+return `<div class="kp"><div><span>Output (units)</span><b>${n0(tot)}</b><i>all orders to date</i></div><div><span>OEE (est.)</span><b>${(oee*100).toFixed(1)}%</b><i>target 85% · avail × util × quality</i></div><div><span>Availability</span><b>${av}/${mm.length}</b><i>machines not down</i></div><div><span>Active orders</span><b>${open}</b><i>in progress</i></div><div><span>Inventory value</span><b>€${n0(val())}</b><i>at unit cost</i></div><div><span>Target achieved</span><b>${(tot/pl*100).toFixed(0)}%</b><i>${n0(tot)} / ${n0(pl)} planned</i></div><div><span>Alerts</span><b>${al}</b><i>machines + low stock</i></div><div><span>Cost / unit</span><b>€${(S.hist.reduce((a,h)=>a+h.cost+h.mc,0)/Math.max(1,S.hist.reduce((a,h)=>a+h.out,0))).toFixed(1)}</b><i>60-day history incl. maintenance</i></div></div>
+<div class="g2"><section><h3>Machine utilization (%) — simulated</h3><div style="height:260px"><canvas id="c1"></canvas></div><h3 style="margin-top:22px">Recent production orders</h3><div class="tb"><table><tr><th>Order</th><th>Product</th><th class="r">Done / Plan</th><th>Status</th></tr>${S.orders.slice(0,5).map(o=>`<tr><td class="m">${o.id}</td><td>${esc(o.product)}</td><td class="r m">${o.done}/${o.qty}</td><td>${o.status}</td></tr>`).join('')}</table></div></section>
+<section><h3>Active alerts</h3>${mm.filter(m=>['warn','crit'].includes(status(m))).map(m=>`<p>${pill(status(m))} <span class="m">${m.id}</span> ${m.temp.toFixed(0)}°C · ${m.vib.toFixed(1)} mm/s</p>`).join('')||'<p class="note">No machine alerts.</p>'}${S.mats.filter(m=>m.qty<m.min).map(m=>`<p>${pill('warn')} <span class="m">${m.sku}</span> low stock (${n0(m.qty)} &lt; ${m.min})</p>`).join('')}
+<h3 style="margin-top:22px">Recent activity</h3>${S.log.slice(0,8).map(l=>`<p class="note" style="margin:3px 0"><span class="m">${new Date(l.w).toLocaleTimeString()}</span> ${esc(l.t)}</p>`).join('')}</section></div><div class="g2" style="margin-top:28px"><section><h3>Output &amp; defects — last 14 days (simulated history)</h3><div style="height:220px"><canvas id="c2"></canvas></div></section><section><h3>Machine health map</h3><div class="hm">${mm.map(m=>`<button class="hc ${status(m)}" data-d="${m.id}" title="${esc(m.name)}"><b>${m.id}</b><span>${health(m).h}</span></button>`).join('')}</div><p class="note">Health 0–100 · click a machine to open it in the digital twin.</p></section></div>`}
+after.ov=()=>{document.querySelectorAll('.hc').forEach(b=>b.onclick=()=>{S.sel=b.dataset.d;V='tw';render()});if(!window.Chart){$('#c1').outerHTML='<p class="note">Chart.js could not load (CDN). Data is available in Machines.</p>';return}
+charts.push(new Chart($('#c1'),{type:'bar',data:{labels:S.machines.map(m=>m.id),datasets:[{data:S.machines.map(m=>+m.util.toFixed(0)),backgroundColor:'#4A6A86'}]},options:{animation:false,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{max:100,beginAtZero:true}}}}));ovx()};
+function mrpHtml(){const R=S.mats.filter(m=>m.kind!=='Finished').map(m=>{let need=0;S.orders.filter(o=>['Planned','In Progress'].includes(o.status)).forEach(o=>{const u=BOM[o.product].use[m.sku];if(u)need+=u*(o.qty-o.done)});const inc=S.pos.filter(p=>p.sku===m.sku&&['Draft','Sent'].includes(p.status)).reduce((a,p)=>a+p.qty,0);return{m,need,inc,sh:Math.ceil(need+m.min-m.qty-inc)}}).filter(x=>x.sh>0);
+return `<h3 style="margin-top:24px">MRP suggestions — open orders vs stock + incoming</h3>${R.length?`<div class="tb"><table><tr><th>SKU</th><th class="r">Need</th><th class="r">On hand</th><th class="r">Incoming</th><th class="r">Suggested</th><th></th></tr>${R.map(x=>`<tr><td class="m">${x.m.sku}</td><td class="r m">${n0(x.need)}</td><td class="r m">${n0(x.m.qty)}</td><td class="r m">${n0(x.inc)}</td><td class="r m">${n0(x.sh)} ${x.m.unit}</td><td><button class="b s" data-mrp="${x.m.sku}" data-q="${x.sh}">Create PO</button></td></tr>`).join('')}</table></div>`:'<p class="note">No shortages: stock covers open orders and safety minimums.</p>'}`}
+function dtHtml(){const c={};(S.dt||[]).forEach(d=>c[d.r]=(c[d.r]||0)+1);const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+return `<h3 style="margin-top:24px">Downtime by reason (Pareto)</h3>${e.length?`<div class="tb"><table><tr><th>Reason</th><th class="r">Stops</th><th>Share</th></tr>${e.map(([k,v])=>`<tr><td>${k}</td><td class="r m">${v}</td><td><span class="bar"><i style="width:${v/S.dt.length*100}%"></i></span></td></tr>`).join('')}</table></div>`:'<p class="note">No stops recorded. Stopping a machine asks for a reason.</p>'}`}
+function spc(){if(!window.Chart||!$('#c3'))return;const a=S.insp.slice().reverse(),sd=a.reduce((x,i)=>x+i.defects,0),ss=a.reduce((x,i)=>x+i.sample,0),pb=ss?sd/ss*100:0,u=a.map(i=>pb+3*Math.sqrt(pb*(100-pb)/i.sample)),l=u.map(x=>Math.max(0,2*pb-x));
+charts.push(new Chart($('#c3'),{type:'line',data:{labels:a.map(i=>i.id),datasets:[{label:'Defect %',data:a.map(i=>+(i.defects/i.sample*100).toFixed(2)),borderColor:'#4A6A86',pointRadius:4},{label:'UCL',data:u,borderColor:'#A63D2F',borderDash:[5,4],pointRadius:0},{label:'Mean',data:a.map(()=>pb),borderColor:'#5E8FA8',pointRadius:0},{label:'LCL',data:l,borderColor:'#A63D2F',borderDash:[5,4],pointRadius:0}]},options:{animation:false,maintainAspectRatio:false}}))}
+function auHtml(){return `<div class="tb"><table><tr><th>Time</th><th>User</th><th>Role</th><th>Event</th></tr>${S.log.map(l=>`<tr><td class="m">${new Date(l.w).toLocaleString()}</td><td>${esc(l.u||'system')}</td><td>${esc(l.r||'—')}</td><td style="white-space:normal">${esc(l.t)}</td></tr>`).join('')}</table></div><p class="note">Last 200 events. Demo users are client-side only, not real security.</p>`}
+function trHtml(){const o=S.orders.find(x=>x.id===window._tr)||S.orders[0];if(!o)return'<p class="note">No orders.</p>';
+const b=BOM[o.product],ins=S.insp.filter(i=>i.order===o.id),nc=S.ncr.filter(n=>n.order===o.id),cu=S.cust.filter(c=>c.po===o.id),cons=o.cons||{},ks=Object.keys(cons);
+return `<div class="tool"><label>Lot / order <select id="trs">${S.orders.map(x=>`<option value="${x.id}"${x.id===o.id?' selected':''}>LOT-${x.id} · ${esc(x.product)}</option>`).join('')}</select></label></div>
+<div class="kp"><div><span>Lot</span><b class="m">LOT-${o.id}</b><i>${esc(o.product)}</i></div><div><span>Produced</span><b>${o.done}</b><i>of ${o.qty} · line ${o.line}</i></div><div><span>Inspections</span><b>${ins.length}</b><i>${ins.reduce((a,i)=>a+i.defects,0)} defects</i></div><div><span>Customers</span><b>${cu.length}</b><i>linked to this lot</i></div></div>
+<h3>Backward trace — materials consumed</h3>${ks.length?`<div class="tb"><table><tr><th>SKU</th><th>Item</th><th class="r">Used</th><th>Supplier</th><th>Received POs</th></tr>${ks.map(k=>{const m=mat(k);return`<tr><td class="m">${k}</td><td>${esc(m.name)}</td><td class="r m">${cons[k]} ${m.unit}</td><td>${esc(m.sup)}</td><td class="m">${S.pos.filter(p=>p.sku===k&&p.status==='Received').map(p=>p.id).join(', ')||'initial stock'}</td></tr>`}).join('')}</table></div>`:'<p class="note">No consumption recorded for this lot (produced before tracking started).</p>'}
+<h3 style="margin-top:24px">Forward trace — quality &amp; customers</h3>${ins.map(i=>`<p>${rp(i.result)} <span class="m">${i.id}</span> ${i.defects}/${i.sample} defects</p>`).join('')||'<p class="note">No inspections.</p>'}${nc.map(n=>`<p><span class="m">${n.id}</span> ${esc(n.issue)} · ${n.status}</p>`).join('')}${cu.map(c=>`<p><span class="m">${c.id}</span> ${esc(c.customer)} · ${c.qty} pcs · ${c.status}</p>`).join('')}`}
+after.tr=()=>{$('#trs').onchange=e=>{window._tr=e.target.value;render()}};
+function applyRole(){const r=USER?USER.r:'operator',lv={operator:0,supervisor:1,admin:2}[r];$('#usr').textContent=USER?USER.n+' · Sign out':'';
+document.querySelectorAll('[data-a=de],[data-s]').forEach(b=>{if(lv<1)b.style.display='none'});const rs=$('#rs');if(rs)rs.style.display=lv<2?'none':'';
+document.querySelectorAll('nav button').forEach(b=>{const v=b.dataset.v;if((v==='st'&&lv<2)||(v==='au'&&lv<1))b.style.display='none'});
+if((V==='st'&&lv<2)||(V==='au'&&lv<1)){V='ov';render()}}
+function ovx(){const d={};S.hist.forEach(h=>{const x=d[h.d]=d[h.d]||{o:0,f:0};x.o+=h.out;x.f+=h.def});const k=Object.keys(d).sort().slice(-14);
+charts.push(new Chart($('#c2'),{type:'line',data:{labels:k.map(x=>x.slice(5)),datasets:[{label:'Output',data:k.map(x=>d[x].o),borderColor:'#4A6A86',backgroundColor:'#657C8533',fill:true,tension:.3,pointRadius:0},{label:'Defects',data:k.map(x=>d[x].f),borderColor:'#2C6190',tension:.3,pointRadius:0,yAxisID:'y1'}]},options:{animation:false,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{y1:{position:'right',grid:{drawOnChartArea:false}}}}}))}
+function pr(){const q=F.q.toLowerCase(),L=S.orders.filter(o=>(!q||(o.id+o.product).toLowerCase().includes(q))&&(!F.st||o.status===F.st));
+return `<div class="tool"><input id="q" placeholder="Search orders" aria-label="Search orders" value="${esc(F.q)}"><select id="fs" aria-label="Status"><option value="">All statuses</option>${['Planned','In Progress','Completed','On Hold'].map(s=>`<option${F.st===s?' selected':''}>${s}</option>`).join('')}</select><button class="b p" id="new">New order</button><button class="b" id="ex">Export CSV</button></div>
+<div class="tb"><table><tr><th>Order</th><th>Product</th><th>Line</th><th class="r">Planned</th><th class="r">Actual</th><th>Progress</th><th>Status</th><th></th></tr>${L.map(o=>`<tr><td class="m">${o.id}</td><td>${esc(o.product)}</td><td class="m">${o.line}</td><td class="r m">${o.qty}</td><td class="r m">${o.done}</td><td><span class="bar"><i style="width:${o.done/o.qty*100}%"></i></span> <span class="m">${(o.done/o.qty*100).toFixed(0)}%</span></td><td>${o.status}${o.stalled&&o.status==='In Progress'?' <span class="note">(material shortage)</span>':''}</td><td><button class="b s" data-a="ed" data-i="${o.id}">Edit</button> <button class="b s" data-a="de" data-i="${o.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="8" class="note">No orders match.</td></tr>'}</table></div>
+<p class="note">Orders in progress advance only while their line has an operating machine and enough materials. Completing an order consumes materials per BOM and adds finished goods to inventory.</p>`}
+after.pr=()=>{$('#q').oninput=e=>{F.q=e.target.value;const p=e.target.selectionStart;render();$('#q').focus();$('#q').setSelectionRange(p,p)};$('#fs').onchange=e=>{F.st=e.target.value;render()};
+$('#ex').onclick=()=>csv('production_orders.csv',[['Order','Product','Line','Planned','Actual','Status'],...S.orders.map(o=>[o.id,o.product,o.line,o.qty,o.done,o.status])]);
+const fields=o=>[{k:'product',l:'Product',o:Object.keys(BOM),v:o?.product},{k:'qty',l:'Planned quantity',t:'number',v:o?.qty},{k:'line',l:'Production line',o:['L1','L2','L3'],v:o?.line},{k:'status',l:'Status',o:['Planned','In Progress','Completed','On Hold'],v:o?.status||'Planned'}];
+$('#new').onclick=()=>form('New production order',fields(),v=>{const q=+v.qty;if(!(q>0)||q>100000)return'Quantity must be between 1 and 100,000.';
+const id='PO-'+(S.seq++);S.orders.unshift({id,product:v.product,qty:Math.round(q),done:0,status:v.status==='Completed'?'Planned':v.status,line:v.line});log(id+' created');toast(id+' created')});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const o=S.orders.find(x=>x.id===b.dataset.i);
+if(b.dataset.a==='de')return ask('Delete '+o.id+'?',()=>{const i=S.orders.indexOf(o);S.orders.splice(i,1);log(o.id+' deleted');save();render();toast(o.id+' deleted',()=>{S.orders.splice(i,0,o);save();render()})});
+form('Edit '+o.id,fields(o),v=>{const q=+v.qty;if(!(q>=o.done&&q>0))return'Quantity cannot be below actual output ('+o.done+').';
+o.product=v.product;o.qty=Math.round(q);o.line=v.line;o.status=v.status;
+if(o.status==='Completed'&&o.done<o.qty){const n=produce(o,o.qty-o.done);if(o.done<o.qty){o.status='In Progress';return'Insufficient materials: only '+n+' units could be produced.'}}
+log(o.id+' updated');toast(o.id+' updated')})})};
+function ma(){return `<div class="tool"><span class="sim">SIMULATED SENSOR READINGS</span></div><div class="tb"><table><tr><th>ID</th><th>Machine</th><th>Line</th><th>Status</th><th class="r">Util %</th><th class="r">Temp °C</th><th class="r">Vib mm/s</th><th class="r">Hours</th><th class="r">Health</th><th></th></tr>${S.machines.map(m=>`<tr><td class="m">${m.id}</td><td>${esc(m.name)}</td><td class="m">${m.line}</td><td>${pill(status(m))}</td><td class="r m">${m.util.toFixed(0)}</td><td class="r m">${m.temp.toFixed(1)}</td><td class="r m">${m.vib.toFixed(1)}</td><td class="r m">${n0(m.hours)}</td><td class="r m">${health(m).h}</td><td><button class="b s" data-t="${m.id}" ${m.maint?'disabled':''}>${m.on?'Stop':'Start'}</button> <button class="b s" data-d="${m.id}">Details</button></td></tr>`).join('')}</table></div>`}
+after.ma=()=>{document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const m=mach(b.dataset.t);if(m.on)return form('Stop '+m.id,[{k:'r',l:'Reason',o:['Changeover','Breakdown','Material shortage','No operator','Planned break']}],v=>{m.on=false;(S.dt=S.dt||[]).unshift({m:m.id,r:v.r,w:Date.now()});log(m.id+' stopped: '+v.r)});m.on=true;m.util=60;log(m.id+' started');save();render()});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.d;V='tw';render()})};
+function iv(){const q=F.q.toLowerCase(),L=S.mats.filter(m=>(!q||(m.sku+m.name+m.sup).toLowerCase().includes(q))&&(!F.low||m.qty<m.min));
+return `<div class="tool"><input id="q" placeholder="Search SKU, name, supplier" aria-label="Search inventory" value="${esc(F.q)}"><label><input type="checkbox" id="lo" ${F.low?'checked':''}> Low stock only</label><button class="b" id="ex">Export CSV</button><span class="note">Valuation: <b class="m">€${n0(val())}</b></span></div>
+<div class="tb"><table><tr><th>SKU</th><th>Item</th><th>Type</th><th>Location</th><th class="r">On hand</th><th class="r">Min</th><th class="r">Value €</th><th>Supplier</th><th></th></tr>${L.map(m=>`<tr><td class="m">${m.sku}</td><td>${esc(m.name)}</td><td>${m.kind}</td><td class="m">${m.loc}</td><td class="r m">${n0(m.qty)} ${m.unit} ${m.qty<m.min?pill('warn').replace('Warning','Low'):''}</td><td class="r m">${n0(m.min)}</td><td class="r m">${n0(m.qty*m.cost)}</td><td>${esc(m.sup)}</td><td><button class="b s" data-s="${m.sku}">Adjust</button></td></tr>`).join('')||'<tr><td colspan="9" class="note">No items match.</td></tr>'}</table></div>`}
+after.iv=()=>{$('#q').oninput=e=>{F.q=e.target.value;const p=e.target.selectionStart;render();$('#q').focus();$('#q').setSelectionRange(p,p)};$('#lo').onchange=e=>{F.low=e.target.checked;render()};
+$('#ex').onclick=()=>csv('inventory.csv',[['SKU','Item','Type','Location','Qty','Unit','Min','UnitCost','Supplier'],...S.mats.map(m=>[m.sku,m.name,m.kind,m.loc,m.qty,m.unit,m.min,m.cost,m.sup])]);
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const m=mat(b.dataset.s);form('Adjust '+m.sku,[{k:'type',l:'Movement',o:['Receive','Consume','Set count'],v:'Receive'},{k:'n',l:'Quantity ('+m.unit+')',t:'number',v:''}],v=>{const n=+v.n;if(!(n>=0))return'Enter a non-negative number.';
+const nq=v.type==='Receive'?m.qty+n:v.type==='Consume'?m.qty-n:n;if(nq<0)return'Stock cannot go below zero (on hand: '+m.qty+').';m.qty=+nq.toFixed(2);log(`${m.sku}: ${v.type} ${n}`);toast('Stock updated')})})};
+function mt(){return `<div class="tool"><button class="b p" id="new">New work order</button></div><div class="tb"><table><tr><th>WO</th><th>Machine</th><th>Type</th><th>Technician</th><th>Task</th><th>Status</th><th></th></tr>${S.wo.map(w=>`<tr><td class="m">${w.id}</td><td class="m">${w.machine}</td><td>${w.type}</td><td>${esc(w.tech)}</td><td>${esc(w.note)}</td><td>${w.status}</td><td>${w.status==='Open'?`<button class="b s" data-c="${w.id}">Complete</button>`:''}</td></tr>`).join('')}</table></div>
+<h3 style="margin-top:24px">Equipment health — rule-based simulation</h3><p class="note">Educational scoring from temperature, vibration, hours since maintenance and utilization. Not a trained model and not a verified failure forecast.</p>
+<div class="tb"><table><tr><th>Machine</th><th class="r">Health</th><th>Rules applied</th></tr>${S.machines.map(m=>{const h=health(m);return`<tr><td class="m">${m.id}</td><td class="r m">${h.h}/100</td><td style="white-space:normal">${h.r.join('; ')||'No penalties'}</td></tr>`}).join('')}</table></div>${dtHtml()}`}
+after.mt=()=>{$('#new').onclick=()=>form('New work order',[{k:'machine',l:'Machine',o:S.machines.map(m=>m.id)},{k:'type',l:'Type',o:['Preventive','Corrective']},{k:'tech',l:'Technician',v:''},{k:'note',l:'Task',v:''}],v=>{
+const id='WO-'+(S.wseq++);S.wo.unshift({id,...v,status:'Open'});mach(v.machine).maint=true;log(id+' opened; '+v.machine+' offline');toast(v.machine+' set to maintenance')});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const w=S.wo.find(x=>x.id===b.dataset.c);w.status='Done';const m=mach(w.machine);
+if(!S.wo.some(x=>x.machine===m.id&&x.status==='Open')){m.maint=false;m.last=m.hours;m.vib=Math.min(m.vib,1.5)}log(w.id+' completed');save();render();toast(w.id+' completed')})};
+const sumI=k=>S.insp.reduce((a,i)=>a+i[k],0);
+const rp=r=>`<span class="st ${r==='Pass'?'run':r==='Fail'?'crit':'warn'}">${{Pass:'✓ Pass',Fail:'✕ Fail',Rework:'↻ Rework'}[r]}</span>`;
+function qc(){const sm=sumI('sample'),rt=sm?sumI('defects')/sm*100:0;
+return `<div class="kp"><div><span>Inspections</span><b>${S.insp.length}</b><i>recorded</i></div><div><span>Defect rate</span><b>${rt.toFixed(1)}%</b><i>defects ÷ sampled units</i></div><div><span>Failed batches</span><b>${S.insp.filter(i=>i.result==='Fail').length}</b><i>defects scrapped from stock</i></div><div><span>Open NCRs</span><b>${S.ncr.filter(n=>n.status==='Open').length}</b><i>corrective actions pending</i></div></div>
+<div class="tool"><button class="b p" id="new">Record inspection</button><button class="b" id="ex">Export CSV</button></div>
+<h3>Inspections</h3><div class="tb"><table><tr><th>ID</th><th>Order / batch</th><th>Result</th><th class="r">Sample</th><th class="r">Defects</th><th class="r">Defect %</th><th>Note</th></tr>${S.insp.map(i=>`<tr><td class="m">${i.id}</td><td class="m">${i.order}</td><td>${rp(i.result)}</td><td class="r m">${i.sample}</td><td class="r m">${i.defects}</td><td class="r m">${(i.defects/i.sample*100).toFixed(1)}</td><td>${esc(i.note)}</td></tr>`).join('')}</table></div>
+<h3 style="margin-top:24px">Non-conformity reports</h3><div class="tb"><table><tr><th>NCR</th><th>Order</th><th>Issue</th><th>Corrective action</th><th>Due</th><th>Status</th><th></th></tr>${S.ncr.map(n=>`<tr><td class="m">${n.id}</td><td class="m">${n.order}</td><td>${esc(n.issue)}</td><td>${esc(n.action)}</td><td class="m">${n.due}</td><td>${n.status}</td><td>${n.status==='Open'?`<button class="b s" data-n="${n.id}">Close</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="note">No non-conformities. A failed inspection opens one automatically.</td></tr>'}</table></div><h3 style="margin-top:24px">SPC — defect-rate control chart (p-chart)</h3><div style="height:200px"><canvas id="c3"></canvas></div><p class="note">Limits = mean ± 3σ. Record more inspections to see trends.</p>`}
+after.qc=()=>{spc();$('#ex').onclick=()=>csv('inspections.csv',[['ID','Order','Result','Sample','Defects','Note'],...S.insp.map(i=>[i.id,i.order,i.result,i.sample,i.defects,i.note])]);
+$('#new').onclick=()=>form('Record inspection',[{k:'order',l:'Production order',o:S.orders.map(o=>o.id)},{k:'result',l:'Result',o:['Pass','Fail','Rework']},{k:'sample',l:'Units sampled',t:'number',v:''},{k:'defects',l:'Defects found',t:'number',v:0},{k:'note',l:'Note',v:''}],v=>{
+const s=+v.sample,d=+v.defects;if(!Number.isInteger(s)||s<1)return'Sample must be a whole number ≥ 1.';if(!Number.isInteger(d)||d<0||d>s)return'Defects must be a whole number from 0 to the sample size.';
+const o=S.orders.find(x=>x.id===v.order),id='QC-'+(S.qseq++);S.insp.unshift({id,order:v.order,result:v.result,sample:s,defects:d,note:v.note});
+if(v.result==='Fail'){const fg=mat(BOM[o.product].sku);fg.qty=Math.max(0,fg.qty-d);S.ncr.unshift({id:'NCR-'+(S.nseq++),order:v.order,issue:d+' defects in '+s+' sampled units',action:'Root-cause analysis and containment',due:new Date(Date.now()+6048e5).toISOString().slice(0,10),status:'Open'});toast('NCR opened; '+d+' units scrapped')}
+log(id+' '+v.result+' on '+v.order)});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{S.ncr.find(n=>n.id===b.dataset.n).status='Closed';log(b.dataset.n+' closed');save();render()})};
+function sc(){const sup={};S.mats.filter(m=>m.kind!=='Finished').forEach(m=>{(sup[m.sup]=sup[m.sup]||{items:[],open:0}).items.push(m.sku)});S.pos.forEach(p=>{if(sup[p.sup]&&['Draft','Sent'].includes(p.status))sup[p.sup].open++});
+const bt=(p,a,l)=>`<button class="b s" data-p="${p.id}" data-act="${a}">${l}</button> `;
+return `<div class="tool"><button class="b p" id="new">New purchase order</button><button class="b" id="ex">Export CSV</button></div><h3>Purchase orders</h3><div class="tb"><table><tr><th>PO</th><th>Item</th><th>Supplier</th><th class="r">Qty</th><th class="r">Value €</th><th class="r">Lead (d)</th><th>Status</th><th></th></tr>${S.pos.map(p=>{const m=mat(p.sku);return`<tr><td class="m">${p.id}</td><td class="m">${p.sku}</td><td>${esc(p.sup)}</td><td class="r m">${n0(p.qty)} ${m.unit}</td><td class="r m">${n0(p.qty*m.cost)}</td><td class="r m">${p.days}</td><td>${p.status}</td><td>${p.status==='Draft'?bt(p,'send','Send'):''}${p.status==='Sent'?bt(p,'recv','Receive'):''}${['Draft','Sent'].includes(p.status)?bt(p,'cx','Cancel'):''}</td></tr>`}).join('')}</table></div>
+<h3 style="margin-top:24px">Suppliers</h3><div class="tb"><table><tr><th>Supplier</th><th>Items supplied</th><th class="r">Open POs</th></tr>${Object.entries(sup).map(([n,v])=>`<tr><td>${esc(n)}</td><td class="m">${v.items.join(', ')}</td><td class="r m">${v.open}</td></tr>`).join('')}</table></div><p class="note">Receiving a purchase order adds its quantity to inventory.</p>${mrpHtml()}`}
+after.sc=()=>{document.querySelectorAll('[data-mrp]').forEach(b=>b.onclick=()=>{const m=mat(b.dataset.mrp);S.pos.unshift({id:'PUR-'+(S.pseq++),sku:m.sku,qty:+b.dataset.q,sup:m.sup,status:'Draft',days:7});log('MRP: PO drafted for '+m.sku);save();render()});$('#ex').onclick=()=>csv('purchase_orders.csv',[['PO','SKU','Supplier','Qty','Lead days','Status'],...S.pos.map(p=>[p.id,p.sku,p.sup,p.qty,p.days,p.status])]);
+$('#new').onclick=()=>form('New purchase order',[{k:'sku',l:'Item',o:S.mats.filter(m=>m.kind!=='Finished').map(m=>m.sku)},{k:'qty',l:'Quantity',t:'number',v:''},{k:'days',l:'Lead time (days)',t:'number',v:7}],v=>{
+const q=+v.qty,d=+v.days;if(!(q>0)||q>1e6)return'Quantity must be between 1 and 1,000,000.';if(!(d>=1&&d<=90))return'Lead time must be 1–90 days.';
+const id='PUR-'+(S.pseq++);S.pos.unshift({id,sku:v.sku,qty:q,sup:mat(v.sku).sup,status:'Draft',days:Math.round(d)});log(id+' drafted');toast(id+' created')});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=S.pos.find(x=>x.id===b.dataset.p),a=b.dataset.act;
+if(a==='send')p.status='Sent';if(a==='cx')p.status='Cancelled';
+if(a==='recv'){p.status='Received';mat(p.sku).qty+=p.qty;toast(p.qty+' '+mat(p.sku).unit+' of '+p.sku+' received')}
+log(p.id+' → '+p.status);save();render()})};
+function genHist(){let a=20260101+(+PLANT);const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const o=[];for(let k=60;k>=1;k--){const d=new Date(Date.now()-k*864e5).toISOString().slice(0,10);
+['L1','L2','L3'].forEach((line,i)=>{const down=Math.round(15+rnd()*(i===1?150:90)),u=Math.round(420*(960-down)/960*(.78+.18*rnd())),df=Math.round(u*(.008+.03*rnd()));o.push({d,line,out:u,def:df,down,cost:u*(22+i*3),mc:Math.round(down*2.5)})})}return o}
+const PL={'Hydraulic Valve Body':'L1','Gear Housing':'L2'};
+function co(){return `<div class="tool"><button class="b p" id="new">New customer order</button></div><div class="tb"><table><tr><th>Order</th><th>Customer</th><th>Product</th><th class="r">Qty</th><th>Due</th><th class="r">FG stock</th><th>Status</th><th></th></tr>${S.cust.map(c=>{const fg=mat(BOM[c.product].sku),op=['Open','Planned'].includes(c.status);return`<tr><td class="m">${c.id}</td><td>${esc(c.customer)}</td><td>${esc(c.product)}</td><td class="r m">${c.qty}</td><td class="m">${c.due}</td><td class="r m">${n0(fg.qty)}</td><td>${c.status}${c.po?` <span class="m note">${c.po}</span>`:''}</td><td>${c.status==='Open'?`<button class="b s" data-k="${c.id}" data-act="plan">Plan production</button> `:''}${op?`<button class="b s" data-k="${c.id}" data-act="ship">Ship</button> <button class="b s" data-k="${c.id}" data-act="cx">Cancel</button>`:''}</td></tr>`}).join('')}</table></div><p class="note">Plan production creates a production order. Shipping deducts finished goods and is blocked if stock is insufficient.</p>`}
+after.co=()=>{$('#new').onclick=()=>form('New customer order',[{k:'customer',l:'Customer',v:''},{k:'product',l:'Product',o:Object.keys(BOM)},{k:'qty',l:'Quantity',t:'number',v:''},{k:'due',l:'Due date',t:'date',v:''}],v=>{const q=+v.qty;if(!Number.isInteger(q)||q<1||q>100000)return'Quantity must be a whole number from 1 to 100,000.';
+const id='CO-'+(S.cseq++);S.cust.unshift({id,customer:v.customer,product:v.product,qty:q,due:v.due,status:'Open'});log(id+' received');toast(id+' created')});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const c=S.cust.find(x=>x.id===b.dataset.k),a=b.dataset.act;
+if(a==='cx')c.status='Cancelled';
+if(a==='plan'){const id='PO-'+(S.seq++);S.orders.unshift({id,product:c.product,qty:c.qty,done:0,status:'Planned',line:PL[c.product]});c.po=id;c.status='Planned';toast(id+' planned for '+c.id)}
+if(a==='ship'){const fg=mat(BOM[c.product].sku);if(fg.qty<c.qty)return toast('Insufficient finished goods: '+fg.qty+' / '+c.qty);fg.qty-=c.qty;c.status='Shipped'}
+log(c.id+' → '+c.status);save();render()})};
+const AN={days:30,line:'',cmp:true};
+function slice(off){const ds=[...new Set(S.hist.map(h=>h.d))].sort(),e=ds.length-off,set=new Set(ds.slice(Math.max(0,e-AN.days),Math.max(0,e)));return S.hist.filter(h=>set.has(h.d)&&(!AN.line||h.line===AN.line))}
+const agg=r=>r.reduce((o,h)=>(o.out+=h.out,o.def+=h.def,o.down+=h.down,o.cost+=h.cost,o.mc+=h.mc,o.n++,o),{out:0,def:0,down:0,cost:0,mc:0,n:0});
+const oeeOf=r=>{const g=agg(r);if(!g.n||!g.out)return{a:0,p:0,q:0,o:0};const a=1-g.down/(960*g.n),p=g.out/(r.reduce((x,h)=>x+420*(960-h.down)/960,0)),q=1-g.def/g.out;return{a,p,q,o:a*p*q}};
+const byD=r=>{const m={};r.forEach(h=>{(m[h.d]=m[h.d]||{o:0,f:0}).o+=h.out;m[h.d].f+=h.def});return Object.entries(m).sort((a,b)=>a[0]<b[0]?-1:1)};
+function an(){const c=slice(0),p=slice(AN.days),g=agg(c),h=agg(p),oe=oeeOf(c),ope=oeeOf(p);
+const dl=(x,y)=>AN.cmp&&h.n?`${x>=y?'+':''}${y?((x-y)/y*100).toFixed(1):'0.0'}% vs prev ${AN.days} d`:'';
+const kp=(l,v,x,y)=>`<div><span>${l}</span><b>${v}</b><i>${dl(x,y)}</i></div>`;
+return `<div class="tool"><label>Period <select id="ad">${[7,14,30].map(d=>`<option value="${d}"${AN.days===d?' selected':''}>${d} days</option>`).join('')}</select></label><label>Line <select id="al">${['','L1','L2','L3'].map(l=>`<option value="${l}"${AN.line===l?' selected':''}>${l||'All lines'}</option>`).join('')}</select></label><label><input type="checkbox" id="ac" ${AN.cmp?'checked':''}> Compare previous period</label><span class="sim">SIMULATED HISTORY (seeded, 60 days)</span></div>
+<div class="kp">${kp('Output (units)',n0(g.out),g.out,h.out)}${kp('OEE',(oe.o*100).toFixed(1)+'%',oe.o,ope.o)}${kp('Defect rate',(g.out?g.def/g.out*100:0).toFixed(2)+'%',g.def/(g.out||1),h.def/(h.out||1))}${kp('Downtime (h)',(g.down/60).toFixed(0),g.down,h.down)}${kp('Production cost',n0(g.cost)+' €',g.cost,h.cost)}${kp('Maintenance cost',n0(g.mc)+' €',g.mc,h.mc)}</div>
+<div class="g2"><section><h3>Daily output (units)</h3><div style="height:240px"><canvas id="a1"></canvas></div></section><section><h3>Defect rate (%)</h3><div style="height:240px"><canvas id="a2"></canvas></div></section></div>
+<h3 style="margin-top:24px">OEE by line</h3><div class="tb"><table><tr><th>Line</th><th class="r">Availability</th><th class="r">Performance</th><th class="r">Quality</th><th class="r">OEE</th><th class="r">Downtime h</th><th class="r">Output</th></tr>${['L1','L2','L3'].filter(l=>!AN.line||l===AN.line).map(l=>{const r=c.filter(x=>x.line===l),o=oeeOf(r),a=agg(r);return`<tr><td class="m">${l}</td><td class="r m">${(o.a*100).toFixed(1)}%</td><td class="r m">${(o.p*100).toFixed(1)}%</td><td class="r m">${(o.q*100).toFixed(1)}%</td><td class="r m"><b>${(o.o*100).toFixed(1)}%</b></td><td class="r m">${(a.down/60).toFixed(0)}</td><td class="r m">${n0(a.out)}</td></tr>`}).join('')}</table></div>
+<p class="note">OEE = Availability × Performance × Quality. Availability = 1 − downtime ÷ 960 planned min/day. Performance = output ÷ (420 units/day × available fraction). Quality = 1 − defects ÷ output. Costs: 22–28 € per unit by line; maintenance 2.5 € per downtime minute.</p>`}
+after.an=()=>{$('#ad').onchange=e=>{AN.days=+e.target.value;render()};$('#al').onchange=e=>{AN.line=e.target.value;render()};$('#ac').onchange=e=>{AN.cmp=e.target.checked;render()};
+if(!window.Chart){['a1','a2'].forEach(i=>$('#'+i).outerHTML='<p class="note">Chart.js could not load (CDN). Figures above are unaffected.</p>');return}
+const cd=byD(slice(0)),pd=byD(slice(AN.days)),L=cd.map(x=>x[0].slice(5)),mk=(lbl,d,c,dash)=>({label:lbl,data:d,borderColor:c,backgroundColor:c,borderDash:dash,tension:.25,pointRadius:0,borderWidth:2});
+const op={maintainAspectRatio:false,scales:{y:{beginAtZero:true}},plugins:{legend:{display:AN.cmp}}};
+charts.push(new Chart($('#a1'),{type:'line',data:{labels:L,datasets:[mk('Current',cd.map(x=>x[1].o),'#4A6A86'),...(AN.cmp&&pd.length?[mk('Previous',pd.map(x=>x[1].o),'#5E8FA8',[5,4])]:[])]},options:op}));
+charts.push(new Chart($('#a2'),{type:'line',data:{labels:L,datasets:[mk('Current',cd.map(x=>+(x[1].f/x[1].o*100).toFixed(2)),'#2C6190'),...(AN.cmp&&pd.length?[mk('Previous',pd.map(x=>+(x[1].f/x[1].o*100).toFixed(2)),'#79C5D5',[5,4])]:[])]},options:op}))};
+const RT={day:'Daily production report',week:'Weekly production report',mach:'Machine performance report',inv:'Inventory report',qual:'Quality report',mnt:'Maintenance report',proc:'Procurement report'};let RP='day';
+function repData(t){const ds=[...new Set(S.hist.map(h=>h.d))].sort();
+if(t==='day'){const d=ds.at(-1);return{h:['Date','Line','Output','Defects','Downtime min','Cost €'],r:S.hist.filter(x=>x.d===d).map(x=>[x.d,x.line,x.out,x.def,x.down,Math.round(x.cost)])}}
+if(t==='week'){const w=new Set(ds.slice(-7));return{h:['Line','Days','Output','Defects','Downtime h','Cost €','Maint. cost €'],r:['L1','L2','L3'].map(l=>{const a=agg(S.hist.filter(x=>x.line===l&&w.has(x.d)));return[l,a.n,a.out,a.def,+(a.down/60).toFixed(1),Math.round(a.cost),a.mc]})}}
+if(t==='mach')return{h:['ID','Machine','Line','Status','Util %','Temp °C','Vibration','Hours','Health'],r:S.machines.map(m=>[m.id,m.name,m.line,status(m),m.util.toFixed(0),m.temp.toFixed(1),m.vib.toFixed(1),Math.round(m.hours),health(m).h])};
+if(t==='inv')return{h:['SKU','Item','Type','Location','On hand','Unit','Min','Value €','Low stock'],r:S.mats.map(m=>[m.sku,m.name,m.kind,m.loc,m.qty,m.unit,m.min,Math.round(m.qty*m.cost),m.qty<m.min?'YES':'no'])};
+if(t==='qual')return{h:['ID','Order','Result','Sample','Defects','Defect %','Note'],r:S.insp.map(i=>[i.id,i.order,i.result,i.sample,i.defects,(i.defects/i.sample*100).toFixed(1),i.note])};
+if(t==='mnt')return{h:['WO','Machine','Type','Technician','Task','Status'],r:S.wo.map(w=>[w.id,w.machine,w.type,w.tech,w.note,w.status])};
+return{h:['PO','SKU','Supplier','Qty','Value €','Lead days','Status'],r:S.pos.map(p=>[p.id,p.sku,p.sup,p.qty,Math.round(p.qty*mat(p.sku).cost),p.days,p.status])}}
+function rpt(){const d=repData(RP);return `<div class="tool"><label>Report <select id="rt">${Object.entries(RT).map(([k,v])=>`<option value="${k}"${RP===k?' selected':''}>${v}</option>`).join('')}</select></label><button class="b" id="ex">Export CSV</button><button class="b p" id="pt">Print</button></div>
+<h2 style="font-size:20px">${RT[RP]}</h2><p class="note">INDUSTRIA · Plant 01 · generated ${new Date().toLocaleString()} · simulated demo data</p><div class="tb"><table><tr>${d.h.map(x=>`<th>${x}</th>`).join('')}</tr>${d.r.map(r=>`<tr>${r.map(c=>`<td${typeof c==='number'?' class="r m"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${d.h.length}" class="note">No records.</td></tr>`}</table></div>`}
+after.rp=()=>{$('#rt').onchange=e=>{RP=e.target.value;render()};$('#pt').onclick=()=>print();$('#ex').onclick=()=>{const d=repData(RP);csv('report_'+RP+'.csv',[d.h,...d.r])}};
+const SORT={};
+function sortable(){document.querySelectorAll('#view th').forEach(h=>h.setAttribute('scope','col'));document.querySelectorAll('#view table').forEach((t,ti)=>{const rows=[...t.rows],hd=rows[0];if(!hd||rows.length<3)return;const key=V+ti;
+const num=x=>parseFloat(x.replace(/[, €%]/g,'')),val=(r,i)=>r.cells[i]?r.cells[i].textContent.trim():'';
+const apply=(i,dir)=>{rows.slice(1).sort((a,b)=>{const x=val(a,i),y=val(b,i),nx=num(x),ny=num(y);return((!isNaN(nx)&&!isNaN(ny))?nx-ny:x.localeCompare(y))*dir}).forEach(r=>r.parentNode.append(r));[...hd.cells].forEach((h,j)=>h.setAttribute('aria-sort',j===i?(dir>0?'ascending':'descending'):'none'))};
+[...hd.cells].forEach((h,i)=>{if(!h.textContent.trim())return;h.tabIndex=0;h.style.cursor='pointer';const go=()=>{const c=SORT[key],dir=c&&c.i===i?-c.dir:1;SORT[key]={i,dir};apply(i,dir)};h.onclick=go;h.onkeydown=e=>{if(e.key==='Enter')go()}});
+if(SORT[key])apply(SORT[key].i,SORT[key].dir)})}
+function notes(){const n=[];
+S.machines.forEach(m=>{const s=status(m);if(s==='crit'||s==='warn')n.push({k:m.id+s,sev:s,t:`${m.id} ${s==='crit'?'critical':'warning'}: ${m.temp.toFixed(0)}°C, ${m.vib.toFixed(1)} mm/s (simulated)`,v:'ma'});if(m.maint)n.push({k:m.id+'mt',sev:'info',t:m.id+' is in maintenance',v:'mt'})});
+S.mats.filter(m=>m.qty<m.min).forEach(m=>n.push({k:m.sku+'low',sev:'warn',t:`Low stock ${m.sku}: ${n0(m.qty)} below minimum ${n0(m.min)} ${m.unit}`,v:'iv'}));
+S.ncr.filter(c=>c.status==='Open').forEach(c=>n.push({k:c.id,sev:'warn',t:`${c.id} open on ${c.order}, due ${c.due}`,v:'qc'}));
+S.pos.filter(p=>p.status==='Sent').forEach(p=>n.push({k:p.id+'s',sev:'info',t:`${p.id} awaiting delivery (${p.days} d lead time)`,v:'sc'}));return n}
+function updBell(){const b=$('#bn');if(b)b.textContent=notes().filter(x=>!S.seen[x.k]).length}
+$('#bell').onclick=()=>{const L=notes(),d=$('#dg'),SV={crit:'■ Critical',warn:'▲ Warning',info:'ℹ Info'};
+d.innerHTML=`<h2 style="font-size:18px">Notifications</h2>${L.map(x=>`<p style="margin:8px 0;${S.seen[x.k]?'opacity:.55':''}"><span class="st ${x.sev==='crit'?'crit':x.sev==='warn'?'warn':'idle'}">${SV[x.sev]}</span> ${esc(x.t)} <button class="b s" data-nv="${x.v}">Open</button></p>`).join('')||'<p class="note">No active notifications.</p>'}<button class="b" id="mr">Mark all read</button> <button class="b" id="n">Close</button>`;
+d.showModal();$('#n').onclick=()=>d.close();$('#mr').onclick=()=>{L.forEach(x=>S.seen[x.k]=1);save();updBell();d.close()};
+d.querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{d.close();V=b.dataset.nv;render()})};
+function srchIdx(){const a=[];S.orders.forEach(o=>a.push([o.id,o.product+' · '+o.status,'pr']));S.cust.forEach(c=>a.push([c.id,c.customer+' · '+c.product,'co']));S.machines.forEach(m=>a.push([m.id,m.name,'ma']));S.mats.forEach(m=>a.push([m.sku,m.name+' · '+m.sup,'iv']));S.pos.forEach(p=>a.push([p.id,p.sku+' · '+p.sup,'sc']));S.insp.forEach(i=>a.push([i.id,i.order+' · '+i.result,'qc']));S.ncr.forEach(n=>a.push([n.id,n.issue,'qc']));S.wo.forEach(w=>a.push([w.id,w.machine+' · '+w.note,'mt']));return a}
+function openSearch(){const d=$('#dg'),ix=srchIdx();d.innerHTML=`<label>Search all records<input id="sq" autocomplete="off" placeholder="Order, machine, SKU, supplier…"></label><div id="sr" style="margin-top:10px;min-width:280px"></div><button class="b" id="n" style="margin-top:10px">Close</button>`;
+const draw=()=>{const q=$('#sq').value.trim().toLowerCase(),r=q?ix.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q)).slice(0,10):[];
+$('#sr').innerHTML=r.map(x=>`<button class="b s" style="display:block;width:100%;text-align:left;margin:2px 0" data-v="${x[2]}"><span class="m">${esc(x[0])}</span> ${esc(x[1])} <span class="note">→ ${NAV.find(n=>n[0]===x[2])[1]}</span></button>`).join('')||(q?'<p class="note">No matches.</p>':'<p class="note">Type to search orders, machines, materials, purchase orders, inspections and work orders.</p>');
+$('#sr').querySelectorAll('button').forEach(b=>b.onclick=()=>{d.close();V=b.dataset.v;render()})};
+d.showModal();$('#sq').oninput=draw;$('#sq').onkeydown=e=>{if(e.key==='Enter'){const b=$('#sr button');if(b)b.click()}};$('#n').onclick=()=>d.close();draw()}
+$('#srch').onclick=openSearch;addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}});
+$('#pl').onchange=e=>{save();PLANT=e.target.value;try{localStorage.setItem('industria.plant',PLANT)}catch(x){}S=loadS();render();toast('Switched to '+e.target.selectedOptions[0].text)};
+$('#tg').onclick=()=>{const n=document.querySelector('nav');if(innerWidth<=800){n.classList.toggle('open');$('#tg').setAttribute('aria-expanded',n.classList.contains('open'))}else{n.classList.toggle('col');try{localStorage.setItem('industria.col',n.classList.contains('col')?'1':'0')}catch(e){}}};
+function sett(){const s=S.set,f=(k,l)=>`<label>${l}<input name="${k}" type="number" step="any" value="${s[k]}" required></label>`;
+return `<div class="g2"><section><h3>Monitoring thresholds and simulation</h3><form id="sf" style="display:grid;gap:10px;max-width:360px">${f('tw','Temperature warning (°C)')}${f('tc','Temperature critical (°C)')}${f('vw','Vibration warning (mm/s)')}${f('vc','Vibration critical (mm/s)')}<label>Simulation speed (×)<select name="spd">${[1,2,5].map(x=>`<option${s.spd===x?' selected':''}>${x}</option>`).join('')}</select></label><div class="er" id="er"></div><button class="b p">Save settings</button></form></section>
+<section><h3>Data</h3><p class="note">Stored in this browser (LocalStorage), separately for each factory.</p><div class="tool"><button class="b" id="ej">Export JSON</button><button class="b" id="ij">Import JSON</button><input type="file" id="fi" accept="application/json" hidden></div></section></div>`}
+after.st=()=>{$('#sf').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),n=k=>+v[k];
+if(!(n('tw')>0&&n('tc')>n('tw')))return $('#er').textContent='Critical temperature must be above the warning value.';
+if(!(n('vw')>0&&n('vc')>n('vw')))return $('#er').textContent='Critical vibration must be above the warning value.';
+Object.assign(S.set,{tw:n('tw'),tc:n('tc'),vw:n('vw'),vc:n('vc'),spd:n('spd')});save();toast('Settings saved');render()};
+$('#ej').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='industria_plant'+PLANT+'.json';a.click()};
+$('#ij').onclick=()=>$('#fi').click();
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(x.v!==2||!['machines','mats','orders','insp','ncr','pos','wo','hist','cust'].every(k=>Array.isArray(x[k])))throw 0;
+ask('Replace this factory\'s data with the imported file?',()=>{S=x;S.set=S.set||{tw:75,tc:85,vw:4.5,vc:6,spd:1};S.seen=S.seen||{};save();render();toast('Data imported')})}catch(err){toast('Invalid INDUSTRIA data file')}};r.readAsText(f)}};
+let lastF=null;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.closest('dialog'))lastF=b},true);
+$('#dg').addEventListener('close',()=>{if(lastF&&lastF.isConnected)lastF.focus()});
+$('#scrim').onclick=()=>document.querySelector('nav').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('nav').classList.remove('open')});
+/* ---- Digital twin ---- */
+let T=null,lastV='';const HST={};
+function hist(){S.machines.forEach(m=>{const h=HST[m.id]=HST[m.id]||{t:[],u:[]};h.t.push(m.temp);h.u.push(m.util);if(h.t.length>40){h.t.shift();h.u.shift()}})}
+function fx(){if(lastV===V)return;lastV=V;const v=$('#view');v.classList.remove('in');void v.offsetWidth;v.classList.add('in');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.kp b').forEach(b=>{const m=b.textContent.match(/^([^\d-]*)([\d,]*\.?\d+)(.*)$/);if(!m)return;const to=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,t0=performance.now();
+const st=t=>{const k=Math.min(1,(t-t0)/450),x=to*(1-Math.pow(1-k,3));b.textContent=m[1]+(dec?x.toFixed(dec):Math.round(x).toLocaleString('en-US'))+m[3];if(k<1&&b.isConnected)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+const spark=(a,c)=>{if(!a||a.length<2)return'<div class="note">collecting…</div>';const mn=Math.min(...a),mx=Math.max(...a),r=mx-mn||1;return`<svg viewBox="0 0 120 28" width="120" height="28" role="img" aria-label="trend"><polyline fill="none" stroke="${c}" stroke-width="1.5" points="${a.map((v,i)=>`${(i/(a.length-1)*118+1).toFixed(1)},${(26-(v-mn)/r*24).toFixed(1)}`).join(' ')}"/></svg>`};
+const ZN={L1:'Line 1',L2:'Line 2',L3:'Line 3',WH:'Warehouse',DK:'Loading docks'},PV={ov:'Overview',top:'Top view',L1:'Line 1',L2:'Line 2',L3:'Line 3',WH:'Warehouse',DK:'Loading docks'};
+function tw(){return `<div class="tool"><label>View <select id="pv">${Object.entries(PV).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><button class="b" id="rc">Reset camera</button><label><input type="checkbox" id="lb" checked> Labels</label><label><input type="checkbox" id="ht"> Heat overlay</label><label><input type="checkbox" id="fl"> Flow overlay</label><label><input type="checkbox" id="lq"> Low quality</label><button class="b" id="ss">Screenshot</button></div>
+<div class="tool">${Object.entries(ZN).map(([k,v])=>`<label><input type="checkbox" class="zc" data-z="${k}" checked> ${v}</label>`).join('')}</div>
+<div class="tw"><div id="cv" role="img" aria-label="3D factory floor"><div id="tip" role="tooltip" style="position:absolute;display:none;pointer-events:none;background:var(--gr);color:#fff;padding:2px 6px;font-size:11px;z-index:2"></div></div><div class="insp" id="ins"></div></div>
+<div class="tool" id="chips" role="group" aria-label="Machine list" style="margin-top:10px"></div><p class="note">Drag to orbit · right-drag or Shift-drag to pan · wheel to zoom · click a machine. Indicator shape + label show status. Readings are simulated.</p>`}
+function insp(){const m=mach(S.sel),el=$('#ins');if(!m||!el)return;const h=health(m),H=HST[m.id]||{},oc=S.orders.filter(o=>o.line===m.line&&o.status==='In Progress').length;
+el.innerHTML=`<h3>Machine inspector</h3><b>${esc(m.name)}</b><div class="m">${m.id}</div><dl><dt>Line</dt><dd>${m.line}</dd><dt>Status</dt><dd>${pill(status(m))}</dd><dt>Temp</dt><dd class="m">${m.temp.toFixed(1)} °C</dd><dt>Utilization</dt><dd class="m">${m.util.toFixed(0)}%</dd><dt>Vibration</dt><dd class="m">${m.vib.toFixed(1)} mm/s</dd><dt>Run hours</dt><dd class="m">${n0(m.hours)}</dd><dt>Since maint.</dt><dd class="m">${(m.hours-m.last).toFixed(0)} h</dd><dt>Orders on line</dt><dd class="m">${oc}</dd><dt>Health</dt><dd class="m">${h.h}/100</dd></dl>
+<div class="note">Temperature trend</div>${spark(H.t,'#2C6190')}<div class="note">Utilization trend</div>${spark(H.u,'#4A6A86')}<p class="note">${h.r.join('<br>')||'No health penalties.'}</p><p class="note">Maintenance: ${S.wo.filter(w=>w.machine===m.id).map(w=>w.id+' '+w.status).join(', ')||'none recorded'}</p><span class="sim">SIMULATED READINGS</span>`}
+function pickSel(id){S.sel=id;save();twSync()}
+function chips(){const el=$('#chips');if(!el)return;const sig=S.machines.map(m=>m.id+status(m)).join()+S.sel;if(el.dataset.sig===sig)return;el.dataset.sig=sig;
+el.innerHTML=S.machines.map(m=>`<button class="b s" data-id="${m.id}" aria-pressed="${m.id===S.sel}"${m.id===S.sel?' style="background:var(--sd)"':''}>${m.id} · ${LAB[status(m)]}</button>`).join('');
+el.querySelectorAll('button').forEach(b=>b.onclick=()=>pickSel(b.dataset.id))}
+function plan2d(el){const cnt={},pos={};S.machines.forEach(m=>{const i=cnt[m.line]=(cnt[m.line]||0)+1;pos[m.id]=[10+(i-1)*125,{L1:20,L2:90,L3:160}[m.line]]});
+const FC={run:'#DFE6EE',idle:'#dde4e6',warn:'#DCEEF2',crit:'#A63D2F',maint:'#182638'};
+const draw=()=>{el.innerHTML=`<svg viewBox="0 0 400 230" style="width:100%;height:100%;background:var(--pp)" role="group" aria-label="2D floor plan (WebGL unavailable)">${S.machines.map(m=>{const[x,y]=pos[m.id],s=status(m),tc=s==='crit'||s==='maint'?'#fff':'#121D2B';return`<g tabindex="0" role="button" data-id="${m.id}" aria-label="${m.id} ${s}" style="cursor:pointer"><rect x="${x}" y="${y}" width="115" height="55" fill="${FC[s]}" stroke="${m.id===S.sel?'#2C6190':'#121D2B'}" stroke-width="${m.id===S.sel?3:1}"/><text x="${x+6}" y="${y+22}" font-size="11" font-family="IBM Plex Mono" fill="${tc}">${m.id}</text><text x="${x+6}" y="${y+42}" font-size="10" fill="${tc}">${LAB[s]}</text></g>`}).join('')}</svg>`;
+el.querySelectorAll('g').forEach(g=>{g.onclick=()=>pickSel(g.dataset.id);g.onkeydown=e=>{if(e.key==='Enter')pickSel(g.dataset.id)}})};
+return{sync(){draw();insp();chips()},dispose(){}}}
+after.tw=()=>{insp();const el=$('#cv');
+if(!window.THREE){T=plan2d(el);T.sync();return}
+let r;try{r=new THREE.WebGLRenderer({antialias:true})}catch(e){T=plan2d(el);T.sync();return}
+const W=()=>el.clientWidth||600,H=()=>el.clientHeight||400,sc=new THREE.Scene(),cv=r.domElement,tip=$('#tip');sc.background=new THREE.Color(0xF5F3ED);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;sc.fog=new THREE.Fog(0xF5F3ED,60,130);
+const cam=new THREE.PerspectiveCamera(45,W()/H(),.1,300);r.setSize(W(),H());r.setPixelRatio(Math.min(devicePixelRatio||1,2));el.append(cv);
+sc.add(new THREE.HemisphereLight(0xffffff,0xD3C8B5,.7));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(15,25,10);dl.castShadow=true;dl.shadow.mapSize.set(2048,2048);Object.assign(dl.shadow.camera,{left:-32,right:32,top:32,bottom:-32,near:1,far:80});dl.shadow.camera.updateProjectionMatrix();dl.shadow.bias=-.0005;sc.add(dl);
+const MT={},mt=c=>MT[c]||(MT[c]=new THREE.MeshStandardMaterial({color:c,roughness:.65,metalness:.2})),GC={},geo=(w,h,d)=>GC[w+','+h+','+d]||(GC[w+','+h+','+d]=new THREE.BoxGeometry(w,h,d));
+const GZ={};['L1','L2','L3','WH','DK','ST'].forEach(k=>{GZ[k]=new THREE.Group();sc.add(GZ[k])});
+const bx=(g,w,h,d,c,x,y,z,mat)=>{const m=new THREE.Mesh(geo(w,h,d),mat||mt(c));m.position.set(x,y,z);m.castShadow=h>.3;m.receiveShadow=true;g.add(m);return m};
+const LZ={L1:-6,L2:0,L3:6},LC={L1:0x657C85,L2:0x879184,L3:0xB5A98F};
+// building, floor markings, zones
+bx(GZ.ST,42,.2,28,0xEAE7DF,0,-.1,0);bx(GZ.DK,42,.2,10,0xD3C8B5,0,-.1,19);
+['L1','L2','L3'].forEach(l=>{bx(GZ[l],26,.03,5.6,0xE0D9CA,-1,.02,LZ[l]+.6);bx(GZ[l],26,.25,.9,0x343832,-1,.15,LZ[l]+2.2)});
+bx(GZ.WH,9,.03,16,0xE0D9CA,15,.02,-3);bx(GZ.DK,40,.03,2.5,0xE0D9CA,0,.02,12.2);
+[-3,3].forEach(z=>bx(GZ.ST,42,.02,.2,0xD4A85B,0,.03,z));
+bx(GZ.ST,42,5,.3,0xD3C8B5,0,2.5,-13.8);bx(GZ.ST,.3,5,28,0xD3C8B5,-21,2.5,0);
+for(let x=-20;x<=20;x+=10)[-13.4,13.4].forEach(z=>bx(GZ.ST,.5,6,.5,0x343832,x,3,z));
+// warehouse racks + pallets
+[-9,-4,1].forEach(rz=>{[12,18].forEach(x=>[-.8,.8].forEach(d=>bx(GZ.WH,.15,3.6,.15,0x343832,x,1.8,rz+d)));[.2,1.4,2.6].forEach(y=>bx(GZ.WH,6.2,.12,1.8,0xB85C38,15,y,rz))});
+const PM=new THREE.InstancedMesh(geo(1.2,.9,1.3),mt(0xC4B08A),36),dm=new THREE.Object3D();let pi=0;
+[-9,-4,1].forEach(rz=>[.7,1.9,3.1].forEach(y=>{for(let j=0;j<4;j++){dm.position.set(12.9+j*1.4,y,rz);dm.updateMatrix();PM.setMatrixAt(pi++,dm.matrix)}}));GZ.WH.add(PM);
+// loading docks and trucks
+[-8,0,8].forEach(x=>bx(GZ.DK,4,3.2,.2,0x343832,x,1.6,13.6));
+[-8,8].forEach(x=>{bx(GZ.DK,3.2,2.8,7,0x879184,x,1.6,17.5);bx(GZ.DK,2.8,2.2,2,0x343832,x,1.3,22)});
+// overhead pipes + AGV forklift
+[-12.8,12.8].forEach(z=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,42,8),mt(0x879184));p.rotation.z=Math.PI/2;p.position.set(0,5.3,z);p.castShadow=true;GZ.ST.add(p)});
+const agv=new THREE.Group();bx(agv,1.6,.8,1,0xD4A85B,0,.6,0);bx(agv,.15,1.8,.8,0x343832,.9,1,0);bx(agv,.9,.1,.15,0x343832,1.25,.3,.3);bx(agv,.9,.1,.15,0x343832,1.25,.3,-.3);agv.position.set(0,0,12.2);GZ.DK.add(agv);
+const wk=[0,1,2].map(i=>{const g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.22,.26,1.1,10),mt(0xB85C38)),h=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),mt(0xE0C9A6));b.position.y=.65;h.position.y=1.4;b.castShadow=h.castShadow=true;g.add(b,h);g.position.z=[-3,3,9][i];GZ.ST.add(g);return g});
+// machines
+const act=[],pick=[],bodies=[],ind={},labs=[],cnt={L1:0,L2:0,L3:0};
+const SH={run:()=>new THREE.SphereGeometry(.3),idle:()=>new THREE.TorusGeometry(.3,.08,8,16),warn:()=>new THREE.ConeGeometry(.35,.7,4),crit:()=>new THREE.OctahedronGeometry(.4),maint:()=>new THREE.BoxGeometry(.5,.5,.5)},CL={run:0x879184,idle:0x657C85,warn:0xD4A85B,crit:0xA63D2F,maint:0x343832};
+S.machines.forEach(m=>{const g=new THREE.Group(),i=cnt[m.line]++,Z=GZ[m.line],own=new THREE.MeshStandardMaterial({color:LC[m.line],roughness:.4,metalness:.5});g.position.set(-8+i*5,0,LZ[m.line]);Z.add(g);
+const body=(w,h,d,x,y,z)=>{const b=bx(g,w,h,d,0,x,y,z,own);b.userData.id=m.id;pick.push(b);return b},A=f=>act.push({id:m.id,t:0,f}),k=m.id.slice(0,3);
+if(k==='CNC'||k==='LTH'){body(2.4,1.8,1.8,0,.9,0);bx(g,1.3,1.2,.06,0xEAE7DF,0,.95,.93);bx(g,.5,.9,.5,0x343832,1.5,1,.6);const sp=bx(g,.25,.5,.25,0x252823,-.5,2.05,0);A(t=>{sp.rotation.y=t*8})}
+else if(k==='WLD'){body(1.2,.5,1.2,0,.25,0);const j1=new THREE.Group();j1.position.set(0,.5,0);g.add(j1);bx(j1,.4,1.4,.4,0xB85C38,0,.7,0);const j2=new THREE.Group();j2.position.set(0,1.4,0);j1.add(j2);bx(j2,1.6,.3,.3,0xB85C38,.8,0,0);bx(j2,.2,.4,.2,0x252823,1.6,-.2,0);A(t=>{j1.rotation.y=Math.sin(t)*1.2;j2.rotation.z=.3+.3*Math.sin(t*1.7)})}
+else if(k==='PRS'){body(2.2,.4,1.8,0,.2,0);body(2.2,.5,1.8,0,2.6,0);[-.9,.9].forEach(x=>body(.3,2.4,.3,x,1.4,0));const ram=bx(g,1,.9,.9,0x343832,0,1.7,0);A(t=>{ram.position.y=1.5+.4*Math.sin(t*2)})}
+else if(k==='ASM'){body(2.6,.9,1.6,0,.45,0);const tt=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,.15,16),mt(0x343832));tt.position.set(0,1,0);g.add(tt);bx(tt,.4,.4,.4,0xB85C38,.3,.25,0);A(t=>{tt.rotation.y=t})}
+else if(k==='CNV'){body(4,.5,1,0,.35,0);const cs=[0,1,2].map(j=>bx(g,.4,.3,.4,0xB85C38,0,.75,0));A(t=>cs.forEach((c,j)=>{c.position.x=-1.7+((t*1.2+j*1.3)%3.4)}))}
+else{body(2,1.6,1.6,0,.8,0);const bar=bx(g,1.6,.15,.15,0x343832,0,1.9,.7);A(t=>{bar.position.y=1.6+.25*Math.abs(Math.sin(t*3))})}
+const im=new THREE.Mesh(SH.run(),new THREE.MeshLambertMaterial({color:0x879184}));im.position.set(g.position.x,3.4,g.position.z);Z.add(im);
+const lab=document.createElement('div');lab.className='m';lab.style.cssText='position:absolute;pointer-events:none;background:#121D2B;color:#fff;padding:0 4px;font-size:10px;white-space:nowrap';el.append(lab);
+bodies.push({id:m.id,g,own,base:LC[m.line]});ind[m.id]={im,shape:'',lab,line:m.line,g}});
+// conveyor packets (instanced) and flow overlay
+const IMS={},tl={L1:0,L2:0,L3:0};['L1','L2','L3'].forEach(l=>{IMS[l]=new THREE.InstancedMesh(geo(.5,.35,.5),mt(0xB85C38),10);GZ[l].add(IMS[l])});
+const upd=(l,t)=>{for(let i=0;i<10;i++){dm.position.set(-13+((t*1.6+i*2.4)%24),.45,LZ[l]+2.2);dm.updateMatrix();IMS[l].setMatrixAt(i,dm.matrix)}IMS[l].instanceMatrix.needsUpdate=true};['L1','L2','L3'].forEach(l=>upd(l,0));
+const fl=new THREE.Group();fl.visible=false;sc.add(fl);['L1','L2','L3'].forEach(l=>{const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([[14,.3,-3],[-14,.3,LZ[l]+2.2],[14,.3,LZ[l]+2.2],[0,.3,12]].map(p=>new THREE.Vector3(...p))),new THREE.LineDashedMaterial({color:0xB85C38,dashSize:.6,gapSize:.35}));ln.computeLineDistances();fl.add(ln)});
+const sel=new THREE.BoxHelper(bodies[0].g,0xB85C38);sc.add(sel);
+// camera with damping and presets
+const PRE={ov:{th:.8,ph:1,rad:48,tx:0,tz:0},top:{th:0,ph:.05,rad:52,tx:0,tz:0},L1:{th:.4,ph:.95,rad:17,tx:-1,tz:-6},L2:{th:.4,ph:.95,rad:17,tx:-1,tz:0},L3:{th:.4,ph:.95,rad:17,tx:-1,tz:6},WH:{th:1.4,ph:.9,rad:22,tx:15,tz:-4},DK:{th:2.6,ph:.95,rad:22,tx:0,tz:12}};
+const C=Object.assign({},PRE.ov),G=Object.assign({},PRE.ov),go=k=>Object.assign(G,PRE[k]);
+const setCam=()=>{cam.position.set(C.tx+C.rad*Math.sin(C.ph)*Math.sin(C.th),C.rad*Math.cos(C.ph),C.tz+C.rad*Math.sin(C.ph)*Math.cos(C.th));cam.lookAt(C.tx,0,C.tz)};
+const rc=new THREE.Raycaster(),v2=new THREE.Vector2();
+const hit=e=>{const b=cv.getBoundingClientRect();v2.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);rc.setFromCamera(v2,cam);const h=rc.intersectObjects(pick.filter(p=>p.parent.parent.visible!==false))[0];return h&&h.object.userData.id};
+let dr=null,mv=0,hv=0;
+cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,pan:e.button===2||e.shiftKey};mv=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}};
+cv.onpointermove=e=>{if(dr){const dx=e.clientX-dr.x,dy=e.clientY-dr.y;mv+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;tip.style.display='none';
+if(dr.pan){const s=G.rad*.0016;G.tx-=dx*s*Math.cos(G.th)+dy*s*Math.sin(G.th);G.tz+=dx*s*Math.sin(G.th)-dy*s*Math.cos(G.th)}else{G.th-=dx*.006;G.ph=Math.max(.05,Math.min(1.5,G.ph-dy*.006))}return}
+if(hv)return;hv=1;requestAnimationFrame(()=>{hv=0;const id=hit(e),b=cv.getBoundingClientRect();cv.style.cursor=id?'pointer':'grab';if(id){const m=mach(id);tip.textContent=`${id} · ${m.name} · ${LAB[status(m)]}`;tip.style.display='block';tip.style.left=e.clientX-b.left+12+'px';tip.style.top=e.clientY-b.top+12+'px'}else tip.style.display='none'})};
+cv.onpointerleave=()=>{tip.style.display='none'};
+cv.onpointerup=e=>{const was=dr;dr=null;if(was&&mv<5){const id=hit(e);if(id)pickSel(id)}};
+cv.onwheel=e=>{e.preventDefault();G.rad=Math.max(8,Math.min(70,G.rad+e.deltaY*.03))};
+const HEAT=t=>new THREE.Color(0x879184).lerp(new THREE.Color(0xA63D2F),Math.max(0,Math.min(1,(t-40)/50)));
+T={sync(){const dk=document.documentElement.dataset.theme==='dark';sc.background.setHex(dk?0x1d201b:0xF5F3ED);sc.fog.color.setHex(dk?0x1d201b:0xF5F3ED);const heat=$('#ht')&&$('#ht').checked;bodies.forEach(b=>{const m=mach(b.id),s=status(m),it=ind[b.id];
+if(heat)b.own.color.copy(HEAT(m.temp));else b.own.color.setHex(b.base);b.own.emissive.setHex(b.id===S.sel?0x3a2a20:0);
+if(it.shape!==s){it.im.geometry.dispose();it.im.geometry=SH[s]();it.im.material.color.setHex(CL[s]);it.shape=s}it.lab.textContent=m.id+' '+LAB[s].charAt(0)});
+const sb=bodies.find(b=>b.id===S.sel);if(sb){if(T._ls!==S.sel){if(T._ls!==undefined){G.tx=sb.g.position.x;G.tz=sb.g.position.z;G.rad=Math.min(G.rad,22)}T._ls=S.sel}sel.visible=true;sel.setFromObject(sb.g)}else sel.visible=false;insp();chips()},
+dispose(){cancelAnimationFrame(raf);sc.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)[].concat(o.material).forEach(x=>x.dispose())});r.dispose();window.onresize=null}};
+$('#pv').onchange=e=>go(e.target.value);$('#rc').onclick=()=>{$('#pv').value='ov';go('ov')};
+document.querySelectorAll('.zc').forEach(c=>c.onchange=()=>{GZ[c.dataset.z].visible=c.checked});
+$('#ht').onchange=()=>T.sync();$('#fl').onchange=e=>{fl.visible=e.target.checked};
+$('#lq').onchange=e=>{r.setPixelRatio(e.target.checked?1:Math.min(devicePixelRatio||1,2));r.setSize(W(),H())};
+$('#ss').onclick=()=>{r.render(sc,cam);const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='industria_twin.png';a.click()};
+window.onresize=()=>{if(!el.isConnected)return;r.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()};
+const clock=new THREE.Clock(),proj=new THREE.Vector3();
+const draw=()=>{raf=requestAnimationFrame(draw);if(document.hidden||!el.isConnected)return;const dt=Math.min(clock.getDelta(),.1),et=clock.elapsedTime;
+agv.position.x=Math.sin(et*.4)*16;agv.rotation.y=Math.cos(et*.4)>0?0:Math.PI;wk.forEach((w,i)=>{w.position.x=Math.sin(et*.25+i*2.1)*14;w.position.y=Math.abs(Math.sin(et*5+i))*.05});
+bodies.forEach(b=>{const s=status(mach(b.id));if(s==='crit')b.own.emissive.setHex(Math.sin(et*6)>0?0x7a1f14:0);else if(s==='warn')b.own.emissive.setHex(b.id===S.sel?0x5a4a20:0x3a2e0c)});
+['L1','L2','L3'].forEach(l=>{if(S.machines.some(m=>m.line===l&&['run','warn'].includes(status(m)))){tl[l]+=dt;upd(l,tl[l])}});
+act.forEach(a=>{if(['run','warn'].includes(status(mach(a.id)))){a.t+=dt*(.4+mach(a.id).util/90);a.f(a.t)}});
+for(const k in C)C[k]+=(G[k]-C[k])*.14;setCam();
+const show=$('#lb')&&$('#lb').checked;for(const id in ind){const it=ind[id];proj.copy(it.g.position).setY(3.9).project(cam);it.lab.style.display=show&&GZ[it.line].visible&&proj.z<1?'block':'none';it.lab.style.left=(proj.x*.5+.5)*W()-20+'px';it.lab.style.top=(-proj.y*.5+.5)*H()+'px'}
+r.render(sc,cam)};
+setCam();T.sync();draw()};
+function twSync(){T&&T.sync()}
+class Module{constructor(id,html,mount){this.id=id;this.html=html;this.mount=mount||(()=>{})}}
+const MODULES=Object.fromEntries([['ov',ov],['tw',tw],['pr',pr],['co',co],['ma',ma],['mt',mt],['iv',iv],['qc',qc],['sc',sc],['an',an],['rp',rpt],['tr',trHtml],['au',auHtml],['st',sett]].map(([id,f])=>[id,new Module(id,f,after[id])]));
+class Router{static go(v){if(v!==V&&NAV.some(n=>n[0]===v)){V=v;render()}}static init(){addEventListener('hashchange',()=>Router.go(location.hash.slice(2)))}}
+Router.init();
+const setTh=d=>{document.documentElement.dataset.theme=d?'dark':'light';try{localStorage.setItem('industria.th',d?'1':'0')}catch(e){}$('#thm').textContent=d?'Light mode':'Dark mode';if(window.Chart){Chart.defaults.color=d?'#AAB5C2':'#4A5A6C';Chart.defaults.borderColor=d?'#2A3A50':'#CDD6E0'}};
+let _d=false;try{_d=localStorage.getItem('industria.th')==='1'}catch(e){}
+setTh(_d);$('#thm').onclick=()=>{setTh(document.documentElement.dataset.theme!=='dark');render()};
+const AR={"Overview": "نظرة عامة", "Digital Twin": "التوأم الرقمي", "Production": "الإنتاج", "Customer Orders": "طلبات العملاء", "Machines": "الآلات", "Maintenance": "الصيانة", "Inventory": "المخزون", "Quality": "الجودة", "Supply Chain": "سلسلة الإمداد", "Analytics": "التحليلات", "Reports": "التقارير", "Settings": "الإعدادات", "Monitor": "مراقبة", "Operate": "تشغيل", "Analyse": "تحليل", "System": "النظام", "FACTORY": "المصنع", "Search · Ctrl+K": "بحث · Ctrl+K", "Alerts": "التنبيهات", "Pause simulation": "إيقاف المحاكاة مؤقتاً", "Start simulation": "بدء المحاكاة", "Reset demo data": "إعادة ضبط البيانات", "Dark mode": "الوضع الداكن", "Light mode": "الوضع الفاتح", "SIMULATED DATA · RUNNING": "بيانات محاكاة · قيد التشغيل", "SIMULATION PAUSED": "المحاكاة متوقفة", "Output (units)": "الإنتاج (وحدات)", "OEE (est.)": "OEE (تقديري)", "Availability": "التوفر", "Active orders": "أوامر نشطة", "Inventory value": "قيمة المخزون", "Target achieved": "تحقيق الهدف", "Cost / unit": "التكلفة / وحدة", "Inspections": "الفحوصات", "Defect rate": "نسبة العيوب", "Open NCRs": "تقارير عدم مطابقة مفتوحة", "Machine utilization (%) — simulated": "استخدام الآلات (%) — محاكاة", "Recent production orders": "أوامر الإنتاج الأخيرة", "Active alerts": "التنبيهات النشطة", "Recent activity": "النشاط الأخير", "Machine health map": "خريطة صحة الآلات", "Non-conformity reports": "تقارير عدم المطابقة", "Purchase orders": "أوامر الشراء", "Suppliers": "الموردون", "Equipment health — rule-based simulation": "صحة المعدات — محاكاة بالقواعد", "Machine inspector": "فاحص الآلة", "Downtime by reason (Pareto)": "التوقف حسب السبب (باريتو)", "MRP suggestions — open orders vs stock + incoming": "اقتراحات MRP — الأوامر المفتوحة مقابل المخزون والوارد", "SPC — defect-rate control chart (p-chart)": "مخطط تحكم نسبة العيوب (SPC)", "Order": "الأمر", "Product": "المنتج", "Line": "الخط", "Planned": "مخطط", "Actual": "الفعلي", "Progress": "التقدم", "Status": "الحالة", "Machine": "الآلة", "ID": "المعرّف", "Util %": "الاستخدام %", "Temp °C": "الحرارة °م", "Vib mm/s": "الاهتزاز", "Hours": "الساعات", "Health": "الصحة", "SKU": "الرمز", "Item": "الصنف", "Type": "النوع", "Location": "الموقع", "On hand": "المتوفر", "Min": "الأدنى", "Value €": "القيمة €", "Supplier": "المورد", "Technician": "الفني", "Task": "المهمة", "Customer": "العميل", "Qty": "الكمية", "Due": "الاستحقاق", "Done / Plan": "منجز / مخطط", "Result": "النتيجة", "Reason": "السبب", "Stops": "التوقفات", "Share": "النسبة", "Need": "المطلوب", "Incoming": "الوارد", "Suggested": "المقترح", "● Operating": "● يعمل", "○ Idle": "○ متوقف", "▲ Warning": "▲ تحذير", "■ Critical": "■ حرج", "⚙ Maintenance": "⚙ صيانة", "In Progress": "قيد التنفيذ", "Completed": "مكتمل", "On Hold": "معلق", "Open": "مفتوح", "Done": "منجز", "Cancelled": "ملغى", "Draft": "مسودة", "Sent": "مرسل", "Received": "مستلم", "New order": "أمر جديد", "Edit": "تعديل", "Delete": "حذف", "Export CSV": "تصدير CSV", "Stop": "إيقاف", "Start": "تشغيل", "Details": "التفاصيل", "Adjust": "تعديل", "Complete": "إنهاء", "New work order": "أمر صيانة جديد", "Record inspection": "تسجيل فحص", "Plan production": "تخطيط الإنتاج", "Ship": "شحن", "Cancel": "إلغاء", "Send": "إرسال", "Receive": "استلام", "Close": "إغلاق", "New purchase order": "أمر شراء جديد", "New customer order": "طلب عميل جديد", "Create PO": "إنشاء أمر شراء", "Reset camera": "إعادة الكاميرا", "Screenshot": "لقطة شاشة", "Confirm": "تأكيد", "Save": "حفظ", "Labels": "التسميات", "Heat overlay": "طبقة الحرارة", "Flow overlay": "طبقة التدفق", "Low quality": "جودة منخفضة", "View": "العرض"};
+let LANG='en';try{LANG=localStorage.getItem('industria.lang')||'en'}catch(e){}
+document.documentElement.lang=LANG;if(LANG==='ar')document.documentElement.dir='rtl';
+Object.assign(AR,{"Traceability": "التتبع", "Audit Log": "سجل التدقيق", "Time": "الوقت", "User": "المستخدم", "Role": "الدور", "Event": "الحدث", "Produced": "المنتَج", "Customers": "العملاء", "Used": "المستخدم", "Backward trace — materials consumed": "التتبع الخلفي — المواد المستهلكة", "Forward trace — quality & customers": "التتبع الأمامي — الجودة والعملاء"});const DICT={ar:AR,fr:{"Overview": "Vue d’ensemble", "Digital Twin": "Jumeau numérique", "Production": "Production", "Customer Orders": "Commandes clients", "Machines": "Machines", "Maintenance": "Maintenance", "Inventory": "Stocks", "Quality": "Qualité", "Supply Chain": "Chaîne logistique", "Analytics": "Analyses", "Reports": "Rapports", "Settings": "Paramètres", "Traceability": "Traçabilité", "Audit Log": "Journal d’audit", "Monitor": "Suivi", "Operate": "Opérations", "Analyse": "Analyse", "System": "Système", "FACTORY": "USINE", "Search · Ctrl+K": "Recherche · Ctrl+K", "Alerts": "Alertes", "Pause simulation": "Pause simulation", "Start simulation": "Lancer la simulation", "Reset demo data": "Réinitialiser", "Dark mode": "Mode sombre", "Light mode": "Mode clair", "SIMULATED DATA · RUNNING": "DONNÉES SIMULÉES · EN COURS", "SIMULATION PAUSED": "SIMULATION EN PAUSE", "Output (units)": "Production (unités)", "OEE (est.)": "TRS (est.)", "Availability": "Disponibilité", "Active orders": "Ordres actifs", "Inventory value": "Valeur du stock", "Target achieved": "Objectif atteint", "Cost / unit": "Coût / unité", "Inspections": "Contrôles", "Defect rate": "Taux de défauts", "Open NCRs": "NC ouvertes", "Machine utilization (%) — simulated": "Utilisation des machines (%) — simulé", "Recent production orders": "Ordres de production récents", "Active alerts": "Alertes actives", "Recent activity": "Activité récente", "Machine health map": "Carte de santé des machines", "Non-conformity reports": "Rapports de non-conformité", "Purchase orders": "Commandes d’achat", "Suppliers": "Fournisseurs", "Machine inspector": "Inspecteur machine", "Downtime by reason (Pareto)": "Arrêts par cause (Pareto)", "MRP suggestions — open orders vs stock + incoming": "Suggestions MRP — ordres ouverts vs stock + entrant", "SPC — defect-rate control chart (p-chart)": "Carte de contrôle des défauts (MSP)", "Backward trace — materials consumed": "Traçabilité amont — matières consommées", "Forward trace — quality & customers": "Traçabilité aval — qualité et clients", "Order": "Ordre", "Product": "Produit", "Line": "Ligne", "Planned": "Planifié", "Actual": "Réel", "Progress": "Avancement", "Status": "Statut", "Machine": "Machine", "Util %": "Util. %", "Temp °C": "Temp °C", "Vib mm/s": "Vib mm/s", "Hours": "Heures", "Health": "Santé", "SKU": "Réf.", "Item": "Article", "Type": "Type", "Location": "Emplacement", "On hand": "En stock", "Min": "Min", "Value €": "Valeur €", "Supplier": "Fournisseur", "Technician": "Technicien", "Task": "Tâche", "Customer": "Client", "Qty": "Qté", "Due": "Échéance", "Done / Plan": "Fait / Prévu", "Result": "Résultat", "Reason": "Cause", "Stops": "Arrêts", "Share": "Part", "Need": "Besoin", "Incoming": "Entrant", "Suggested": "Suggéré", "Time": "Heure", "User": "Utilisateur", "Role": "Rôle", "Event": "Événement", "Used": "Utilisé", "Produced": "Produit", "Customers": "Clients", "● Operating": "● En marche", "○ Idle": "○ À l’arrêt", "▲ Warning": "▲ Alerte", "■ Critical": "■ Critique", "⚙ Maintenance": "⚙ Maintenance", "In Progress": "En cours", "Completed": "Terminé", "On Hold": "En attente", "Open": "Ouvert", "Done": "Fait", "Cancelled": "Annulé", "Draft": "Brouillon", "Sent": "Envoyé", "Received": "Reçu", "New order": "Nouvel ordre", "Edit": "Modifier", "Delete": "Supprimer", "Export CSV": "Exporter CSV", "Stop": "Arrêter", "Start": "Démarrer", "Details": "Détails", "Adjust": "Ajuster", "Complete": "Terminer", "New work order": "Nouvel OT", "Record inspection": "Saisir un contrôle", "Plan production": "Planifier", "Ship": "Expédier", "Cancel": "Annuler", "Send": "Envoyer", "Receive": "Réceptionner", "Close": "Clôturer", "New purchase order": "Nouvelle commande d’achat", "New customer order": "Nouvelle commande client", "Create PO": "Créer la commande", "Reset camera": "Réinit. caméra", "Screenshot": "Capture", "Confirm": "Confirmer", "Save": "Enregistrer", "Labels": "Étiquettes", "Heat overlay": "Couche thermique", "Flow overlay": "Couche flux", "Low quality": "Basse qualité", "View": "Vue"}};$('#lng').textContent={en:'عربي',ar:'Français',fr:'English'}[LANG]||'عربي';$('#lng').onclick=()=>{try{localStorage.setItem('industria.lang',{en:'ar',ar:'fr',fr:'en'}[LANG]||'ar')}catch(e){}location.reload()};
+function trAll(){const AR=DICT[LANG];if(!AR)return;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&AR[t]&&!/SCRIPT|STYLE/.test(n.parentNode.tagName))n.nodeValue=n.nodeValue.replace(t,AR[t])}document.querySelectorAll('[placeholder]').forEach(e=>{if(AR[e.placeholder])e.placeholder=AR[e.placeholder]})}
+var USER=null;const USERS=[{n:'Operator',r:'operator',pin:'1111'},{n:'Supervisor',r:'supervisor',pin:'2222'},{n:'Admin',r:'admin',pin:'3333'}];
+try{USER=JSON.parse(sessionStorage.getItem('industria.user'))}catch(e){}
+$('#usr').onclick=()=>{try{sessionStorage.removeItem('industria.user')}catch(e){}location.reload()};
+if(!USER){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99;background:#171916ee;display:grid;place-items:center';
+d.innerHTML=`<form class="lg" style="background:var(--pp);color:var(--gr);padding:24px;border-radius:8px;min-width:280px;display:grid;gap:10px"><h2 style="font-size:18px">INDUSTRIA — Sign in</h2><label>User<select id="lu">${USERS.map(u=>`<option>${u.n}</option>`).join('')}</select></label><label>PIN<input id="lp" type="password" inputmode="numeric" autocomplete="off"></label><div class="er" id="le"></div><button class="b p">Sign in</button><p class="note">Demo PINs 1111 / 2222 / 3333. Client-side only, not real security.</p></form>`;document.body.append(d);
+d.querySelector('form').onsubmit=e=>{e.preventDefault();const u=USERS.find(x=>x.n===$('#lu').value);if(u&&u.pin===$('#lp').value){USER={n:u.n,r:u.r};try{sessionStorage.setItem('industria.user',JSON.stringify(USER))}catch(x){}d.remove();log('signed in');save();render()}else $('#le').textContent='Wrong PIN'}}
+// optional server sync (server.js): auto-detected when served over http
+let SYNC=false,_sy=0;const API='/api/state?plant=';
+Store.save=function(){try{localStorage.setItem(keyOf(),JSON.stringify(S))}catch(e){}if(SYNC){clearTimeout(_sy);_sy=setTimeout(()=>fetch(API+PLANT,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(S)}).catch(()=>{}),1500)}};
+if(location.protocol.startsWith('http'))fetch(API+PLANT).then(x=>x.ok?x.json():Promise.reject()).then(j=>{SYNC=true;if(j&&j.v===2&&j.machines){S=j;S.hist=S.hist||genHist();render()}else save()}).catch(()=>{});
+$('#pl').value=PLANT;try{if(localStorage.getItem('industria.col')==='1')document.querySelector('nav').classList.add('col')}catch(e){}
+render();
+</script></body></html>

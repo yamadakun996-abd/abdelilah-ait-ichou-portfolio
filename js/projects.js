@@ -14,11 +14,12 @@
 window.PROJECTS = [
 
 /* ───────────────────────── VCF — travail pour une entreprise réelle ───────────────────────── */
-{ id: "vcf", cat: "biz", status: "real", accent: "#6BA6D9", mark: "VCF",
+{ id: "vcf", cat: "biz", status: "real", accent: "#79C5D5", mark: "VCF",
   tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "SQL"], demo: null, source: null, video: null, shots: [
-    { src: "assets/projects/vcf-main.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-main-800.webp 800w, assets/projects/vcf-main.webp 1600w", alt: {"fr": "Tableau de bord de la version de présentation de VCF : interface sans aucune donnée de l'entreprise.", "en": "Dashboard of the VCF presentation version: interface without any company data.", "ar": "لوحة القيادة في نسخة العرض من VCF: واجهة دون أي بيانات للشركة."} },
-    { src: "assets/projects/vcf-purchases.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-purchases-800.webp 800w, assets/projects/vcf-purchases.webp 1600w", alt: {"fr": "Module Bon de commande de la version de présentation de VCF, avec les onglets Achats et Ventes (tableaux vides).", "en": "Purchase order module of the VCF presentation version, with Purchases and Sales tabs (empty tables).", "ar": "وحدة طلبات الشراء في نسخة العرض من VCF، بتبويبَي المشتريات والمبيعات (جداول فارغة)."} },
-    { src: "assets/projects/vcf-production.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-production-800.webp 800w, assets/projects/vcf-production.webp 1600w", alt: {"fr": "Module Production (recettes) de la version de présentation de VCF : liste des recettes et historique, sans données.", "en": "Production (recipes) module of the VCF presentation version: recipe list and history, without data.", "ar": "وحدة الإنتاج (الوصفات) في نسخة العرض من VCF: قائمة الوصفات والسجل، دون بيانات."} }
+    { src: "assets/projects/vcf-dashboard.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-dashboard-800.webp 800w, assets/projects/vcf-dashboard.webp 1600w", alt: {"fr": "Tableau de bord de VCF avec données de démonstration fictives : indicateurs, alertes de stock et graphiques.", "en": "VCF dashboard with fictitious demo data: indicators, stock alerts and charts.", "ar": "لوحة القيادة في VCF ببيانات تجريبية وهمية: مؤشرات وتنبيهات المخزون ومخططات."} },
+    { src: "assets/projects/vcf-delivery.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-delivery-800.webp 800w, assets/projects/vcf-delivery.webp 1600w", alt: {"fr": "Module Bons de livraison de VCF : liste filtrable, statuts et actions (données de démonstration).", "en": "VCF delivery notes module: filterable list, statuses and actions (demo data).", "ar": "وحدة سندات التسليم في VCF: قائمة قابلة للتصفية والحالات والإجراءات (بيانات تجريبية)."} },
+    { src: "assets/projects/vcf-invoices.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-invoices-800.webp 800w, assets/projects/vcf-invoices.webp 1600w", alt: {"fr": "Module Facture de VCF avec des factures de démonstration.", "en": "VCF invoices module with demo invoices.", "ar": "وحدة الفواتير في VCF بفواتير تجريبية."} },
+    { src: "assets/projects/vcf-stock.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-stock-800.webp 800w, assets/projects/vcf-stock.webp 1600w", alt: {"fr": "Stock des produits finis dans VCF (données de démonstration).", "en": "Finished-goods stock in VCF (demo data).", "ar": "مخزون المنتجات التامة في VCF (بيانات تجريبية)."} }
   ],
   fr: { name: "VCF — Système de gestion", kind: "Logiciel métier / Full-Stack",
     desc: "Application de gestion développée de façon indépendante pour organiser les flux opérationnels de la Vinaigrerie Continentale de Fès.",
@@ -26,21 +27,21 @@ window.PROJECTS = [
     tech: "Application web Python/Flask avec interface HTML/CSS/JavaScript et base SQL, organisée en modules et rôles utilisateurs.",
     feats: ["Bons de commande, fournisseurs et matières premières", "Production (recettes) et produits finis", "Bons de charge, de livraison, de retour et de sortie gratuite", "Facturation et état mensuel des factures", "Clients, récapitulatif des ventes et règlements", "Masse salariale, vendeurs, charges et dépenses", "Historique et journal d'audit", "Utilisateurs et rôles", "Tableau de bord et alertes de stock", "Rapports et exports"],
     contrib: "Conception, interfaces, logique applicative, base de données et workflows : développement indépendant.",
-    note: "Travail réalisé pour une entreprise réelle. Le déploiement de chaque module n'est pas affirmé ici. Les captures proviennent de la version de présentation, sans aucune donnée de l'entreprise (tableaux vides) ; l'application de production complète n'est pas publiée, par confidentialité." },
+    note: "Les captures proviennent d'une copie de test de l'application, avec des données de démonstration fictives (noms, montants et documents inventés pour l'illustration). Aucune donnée réelle de l'entreprise n'est affichée." },
   en: { name: "VCF — Business Management System", kind: "Business software / Full-Stack",
     desc: "Business management application independently developed to organize operational workflows at Vinaigrerie Continentale de Fès.",
     purpose: "Bring purchasing, production, sales, invoicing and staff management together in a single application.",
     tech: "Python/Flask web application with an HTML/CSS/JavaScript interface and an SQL database, organized into modules and user roles.",
     feats: ["Purchase orders, suppliers and raw materials", "Production (recipes) and finished products", "Loading, delivery, return and free-issue documents", "Invoicing and monthly invoice statement", "Customers, sales recap and payments", "Payroll, salespeople, charges and expenses", "Historical records and audit log", "Users and roles", "Dashboard and stock alerts", "Reports and exports"],
     contrib: "Design, interfaces, application logic, database and workflows: independent development.",
-    note: "Work done for a real company. Production use of each module is not claimed here. The screenshots come from the presentation version, with no company data (empty tables); the full production application is not published, for confidentiality." },
+    note: "Screenshots come from a test copy of the application with fictitious demo data (names, amounts and documents invented for illustration). No real company data is shown." },
   ar: { name: "VCF — نظام التسيير", kind: "برمجيات مهنية / Full-Stack",
     desc: "تطبيق تسيير طُوّر بشكل مستقل لتنظيم مسارات العمل التشغيلية في شركة Vinaigrerie Continentale de Fès.",
     purpose: "جمع المشتريات والإنتاج والمبيعات والفوترة وتسيير المستخدمين في تطبيق واحد.",
     tech: "تطبيق ويب بلغة Python/Flask بواجهة HTML/CSS/JavaScript وقاعدة بيانات SQL، منظّم في وحدات وأدوار مستخدمين.",
     feats: ["طلبات الشراء والموردون والمواد الأولية", "الإنتاج (الوصفات) والمنتجات النهائية", "وثائق الشحن والتسليم والإرجاع والإخراج المجاني", "الفوترة والحالة الشهرية للفواتير", "الزبناء وملخص المبيعات والتسويات", "كتلة الأجور والبائعون والتكاليف والمصاريف", "السجل التاريخي وسجل التدقيق", "المستخدمون والأدوار", "لوحة القيادة وتنبيهات المخزون", "التقارير والتصدير"],
     contrib: "التصميم والواجهات ومنطق التطبيق وقاعدة البيانات ومسارات العمل: تطوير مستقل.",
-    note: "عمل أُنجز لشركة حقيقية. لا يُدّعى هنا استعمال كل وحدة في الإنتاج. اللقطات مأخوذة من نسخة العرض دون أي بيانات للشركة (جداول فارغة)؛ ولا يُنشر التطبيق الكامل المستعمل في الإنتاج حفاظاً على السرية." } },
+    note: "اللقطات مأخوذة من نسخة اختبار للتطبيق ببيانات تجريبية وهمية (أسماء ومبالغ ومستندات مختلقة للتوضيح). لا تظهر أي بيانات حقيقية للشركة." } },
 
 /* ───────────────────────── HUMAN ATLAS ───────────────────────── */
 { id: "atlas", cat: "td", status: "interactive", accent: "#79C5D5", mark: "HUMAN ATLAS",
@@ -72,12 +73,12 @@ window.PROJECTS = [
     note: "أداة تعليمية وليست أداة تشخيص: لا يُدّعى أي اعتماد طبي أو استعمال سريري. النماذج ثلاثية الأبعاد ليست من إنجازي: فهي من مشروع Z-Anatomy (CC BY-SA 4.0، مشتق من BodyParts3D بترخيص CC BY-SA 2.1 Japan) وقد حصلت عليها عبر مشروع Anatomy Explorer الذي اقتبست منه بعض أوصاف البنى. ترخيص بعض المكوّنات الفرعية (الكليتان) لا يزال بحاجة إلى تأكيد، لذلك لا تُعاد نشر النماذج في هذا الموقع." } },
 
 /* ───────────────────────── Prototypes ERP (démonstrations, pas des déploiements) ───────────────────────── */
-{ id: "cafeflow", cat: "proto", status: "proto", accent: "#C98B5A", mark: "CAFÉ FLOW PRO",
+{ id: "cafeflow", cat: "proto", status: "proto", accent: "#79C5D5", mark: "CAFÉ FLOW PRO",
   tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
-    { src: "assets/projects/cafe-flow-main.webp", w: 1600, h: 1000, srcset: "assets/projects/cafe-flow-main-800.webp 800w, assets/projects/cafe-flow-main.webp 1600w", alt: {"fr": "CAFÉ FLOW PRO : tableau de bord avec ventes du jour, commandes et graphiques (données d'exemple).", "en": "CAFÉ FLOW PRO: dashboard with daily sales, orders and charts (sample data).", "ar": "CAFÉ FLOW PRO: لوحة القيادة بمبيعات اليوم والطلبات والرسوم البيانية (بيانات نموذجية)."} },
-    { src: "assets/projects/cafe-flow-pos.webp", w: 1600, h: 1000, srcset: "assets/projects/cafe-flow-pos-800.webp 800w, assets/projects/cafe-flow-pos.webp 1600w", alt: {"fr": "CAFÉ FLOW PRO : caisse (POS) avec le menu et une commande en cours.", "en": "CAFÉ FLOW PRO: point of sale with the menu and an order in progress.", "ar": "CAFÉ FLOW PRO: نقطة البيع مع القائمة وطلب قيد الإعداد."} },
-    { src: "assets/projects/cafe-flow-tables.webp", w: 1600, h: 1000, srcset: "assets/projects/cafe-flow-tables-800.webp 800w, assets/projects/cafe-flow-tables.webp 1600w", alt: {"fr": "CAFÉ FLOW PRO : plan des tables et suivi des commandes.", "en": "CAFÉ FLOW PRO: table map and order tracking.", "ar": "CAFÉ FLOW PRO: مخطط الطاولات ومتابعة الطلبات."} },
-    { src: "assets/projects/cafe-flow-inventory.webp", w: 1600, h: 1000, srcset: "assets/projects/cafe-flow-inventory-800.webp 800w, assets/projects/cafe-flow-inventory.webp 1600w", alt: {"fr": "CAFÉ FLOW PRO : stock et matières premières avec niveaux de stock.", "en": "CAFÉ FLOW PRO: inventory and raw materials with stock levels.", "ar": "CAFÉ FLOW PRO: المخزون والمواد الأولية مع مستويات المخزون."} }
+    { src: "assets/projects/cafeflow-dashboard.webp", w: 1600, h: 1000, srcset: "assets/projects/cafeflow-dashboard-800.webp 800w, assets/projects/cafeflow-dashboard.webp 1600w", alt: {"fr": "Tableau de bord de CAFÉ FLOW PRO : indicateurs du jour, répartition des commandes et ventes de la semaine.", "en": "CAFÉ FLOW PRO dashboard: daily indicators, order breakdown and weekly sales.", "ar": "لوحة القيادة في CAFÉ FLOW PRO: مؤشرات اليوم وتوزيع الطلبات ومبيعات الأسبوع."} },
+    { src: "assets/projects/cafeflow-pos.webp", w: 1600, h: 1000, srcset: "assets/projects/cafeflow-pos-800.webp 800w, assets/projects/cafeflow-pos.webp 1600w", alt: {"fr": "Nouvelle vente dans l'écran POS de CAFÉ FLOW PRO : produits, panier et total.", "en": "POS screen of CAFÉ FLOW PRO: products, cart and total.", "ar": "شاشة نقطة البيع في CAFÉ FLOW PRO: المنتجات والسلة والمجموع."} },
+    { src: "assets/projects/cafeflow-tables.webp", w: 1600, h: 1000, srcset: "assets/projects/cafeflow-tables-800.webp 800w, assets/projects/cafeflow-tables.webp 1600w", alt: {"fr": "Plan des tables et des commandes en cours dans CAFÉ FLOW PRO.", "en": "Table plan and open orders in CAFÉ FLOW PRO.", "ar": "مخطط الطاولات والطلبات الجارية في CAFÉ FLOW PRO."} },
+    { src: "assets/projects/cafeflow-inventory.webp", w: 1600, h: 1000, srcset: "assets/projects/cafeflow-inventory-800.webp 800w, assets/projects/cafeflow-inventory.webp 1600w", alt: {"fr": "Suivi du stock et des matières premières dans CAFÉ FLOW PRO.", "en": "Stock and raw-material tracking in CAFÉ FLOW PRO.", "ar": "متابعة المخزون والمواد الخام في CAFÉ FLOW PRO."} }
   ],
   fr: { name: "CAFÉ FLOW PRO — Gestion de café", kind: "Prototype ERP / Application métier",
     desc: "Prototype d'application de gestion pour un café, en un seul fichier HTML, avec interface en arabe.",
@@ -101,7 +102,7 @@ window.PROJECTS = [
     contrib: "تصميم وتطوير مستقل للنموذج.",
     note: "نموذج تجريبي للعرض ببيانات نموذجية: ليس نشراً تجارياً." } },
 
-{ id: "restoos", cat: "proto", status: "proto", accent: "#E37F72", mark: "RESTO OS",
+{ id: "restoos", cat: "proto", status: "proto", accent: "#6BA6D9", mark: "RESTO OS",
   tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
     { src: "assets/projects/resto-os-main.webp", w: 1600, h: 1000, srcset: "assets/projects/resto-os-main-800.webp 800w, assets/projects/resto-os-main.webp 1600w", alt: {"fr": "RESTO OS : tableau de bord du restaurant (données d'exemple).", "en": "RESTO OS: restaurant dashboard (sample data).", "ar": "RESTO OS: لوحة قيادة المطعم (بيانات نموذجية)."} },
     { src: "assets/projects/resto-os-pos.webp", w: 1600, h: 1000, srcset: "assets/projects/resto-os-pos-800.webp 800w, assets/projects/resto-os-pos.webp 1600w", alt: {"fr": "RESTO OS : caisse (POS) avec le menu et une commande en cours.", "en": "RESTO OS: point of sale with the menu and an order in progress.", "ar": "RESTO OS: نقطة البيع مع القائمة وطلب قيد الإعداد."} },
@@ -130,12 +131,12 @@ window.PROJECTS = [
     contrib: "تصميم وتطوير مستقل للنموذج.",
     note: "نموذج تجريبي للعرض ببيانات نموذجية: ليس نشراً تجارياً." } },
 
-{ id: "frost", cat: "proto", status: "proto", accent: "#6BC1E8", mark: "FROST INDUSTRY",
+{ id: "frost", cat: "proto", status: "proto", accent: "#79C5D5", mark: "FROST INDUSTRY",
   tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
-    { src: "assets/projects/frost-industry-main.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-industry-main-800.webp 800w, assets/projects/frost-industry-main.webp 1600w", alt: {"fr": "FROST INDUSTRY : vue d'ensemble de la fabrique avec indicateurs et ventes (données d'exemple).", "en": "FROST INDUSTRY: factory overview with indicators and sales (sample data).", "ar": "FROST INDUSTRY: نظرة عامة على المصنع مع المؤشرات والمبيعات (بيانات نموذجية)."} },
-    { src: "assets/projects/frost-industry-production.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-industry-production-800.webp 800w, assets/projects/frost-industry-production.webp 1600w", alt: {"fr": "FROST INDUSTRY : fabrication et suivi des lots de production.", "en": "FROST INDUSTRY: manufacturing and production batch tracking.", "ar": "FROST INDUSTRY: التصنيع ومتابعة دفعات الإنتاج."} },
-    { src: "assets/projects/frost-industry-stock.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-industry-stock-800.webp 800w, assets/projects/frost-industry-stock.webp 1600w", alt: {"fr": "FROST INDUSTRY : stock et entrepôts, avec suivi des températures.", "en": "FROST INDUSTRY: inventory and warehouses, with temperature monitoring.", "ar": "FROST INDUSTRY: المخزون والمستودعات مع متابعة درجات الحرارة."} },
-    { src: "assets/projects/frost-industry-distribution.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-industry-distribution-800.webp 800w, assets/projects/frost-industry-distribution.webp 1600w", alt: {"fr": "FROST INDUSTRY : camions et distribution.", "en": "FROST INDUSTRY: trucks and distribution.", "ar": "FROST INDUSTRY: الشاحنات والتوزيع."} }
+    { src: "assets/projects/frost-dashboard.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-dashboard-800.webp 800w, assets/projects/frost-dashboard.webp 1600w", alt: {"fr": "Vue d'ensemble de FROST INDUSTRY : ventes, stock et indicateurs de production.", "en": "FROST INDUSTRY overview: sales, stock and production indicators.", "ar": "نظرة عامة على FROST INDUSTRY: المبيعات والمخزون ومؤشرات الإنتاج."} },
+    { src: "assets/projects/frost-production.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-production-800.webp 800w, assets/projects/frost-production.webp 1600w", alt: {"fr": "Module Production de FROST INDUSTRY.", "en": "Production module of FROST INDUSTRY.", "ar": "وحدة التصنيع والإنتاج في FROST INDUSTRY."} },
+    { src: "assets/projects/frost-stock.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-stock-800.webp 800w, assets/projects/frost-stock.webp 1600w", alt: {"fr": "Stock et entrepôts dans FROST INDUSTRY.", "en": "Stock and warehouses in FROST INDUSTRY.", "ar": "المخزون والمستودعات في FROST INDUSTRY."} },
+    { src: "assets/projects/frost-trucks.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-trucks-800.webp 800w, assets/projects/frost-trucks.webp 1600w", alt: {"fr": "Suivi des camions et de la distribution dans FROST INDUSTRY.", "en": "Trucks and distribution tracking in FROST INDUSTRY.", "ar": "الشاحنات والتوزيع في FROST INDUSTRY."} }
   ],
   fr: { name: "FROST INDUSTRY — ERP de fabrication de glaces", kind: "Prototype ERP / Application métier",
     desc: "Prototype d'ERP pour une fabrique de crèmes glacées, en un seul fichier HTML qui fonctionne sans connexion.",
@@ -159,12 +160,11 @@ window.PROJECTS = [
     contrib: "تصميم وتطوير مستقل للنموذج.",
     note: "عرض تجريبي ببيانات نموذجية ودون خادم: ليس نظام ERP إنتاجياً ولا نشراً تجارياً." } },
 
-{ id: "azura", cat: "proto", status: "proto", accent: "#B59BE0", mark: "AZURA GRAND",
+{ id: "azura", cat: "proto", status: "proto", accent: "#6BA6D9", mark: "AZURA GRAND",
   tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
-    { src: "assets/projects/azura-grand-main.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-grand-main-800.webp 800w, assets/projects/azura-grand-main.webp 1600w", alt: {"fr": "AZURA GRAND : tableau de bord de direction de l'hôtel (données d'exemple).", "en": "AZURA GRAND: hotel executive dashboard (sample data).", "ar": "AZURA GRAND: لوحة إدارة الفندق (بيانات نموذجية)."} },
-    { src: "assets/projects/azura-grand-reservations.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-grand-reservations-800.webp 800w, assets/projects/azura-grand-reservations.webp 1600w", alt: {"fr": "AZURA GRAND : réservations et réception.", "en": "AZURA GRAND: reservations and front desk.", "ar": "AZURA GRAND: الحجوزات والاستقبال."} },
-    { src: "assets/projects/azura-grand-rooms.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-grand-rooms-800.webp 800w, assets/projects/azura-grand-rooms.webp 1600w", alt: {"fr": "AZURA GRAND : chambres et occupation.", "en": "AZURA GRAND: rooms and occupancy.", "ar": "AZURA GRAND: الغرف والإشغال."} },
-    { src: "assets/projects/azura-grand-dining.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-grand-dining-800.webp 800w, assets/projects/azura-grand-dining.webp 1600w", alt: {"fr": "AZURA GRAND : restauration et service en chambre.", "en": "AZURA GRAND: restaurants and room service.", "ar": "AZURA GRAND: المطاعم وخدمة الغرف."} }
+    { src: "assets/projects/azura-dashboard.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-dashboard-800.webp 800w, assets/projects/azura-dashboard.webp 1600w", alt: {"fr": "Tableau de bord de AZURA GRAND : occupation, revenus et alertes de l'hôtel.", "en": "AZURA GRAND dashboard: occupancy, revenue and hotel alerts.", "ar": "لوحة القيادة في AZURA GRAND: الإشغال والإيرادات وتنبيهات الفندق."} },
+    { src: "assets/projects/azura-reservations.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-reservations-800.webp 800w, assets/projects/azura-reservations.webp 1600w", alt: {"fr": "Module Réservations et réception de AZURA GRAND.", "en": "Reservations and front-desk module of AZURA GRAND.", "ar": "وحدة الحجوزات والاستقبال في AZURA GRAND."} },
+    { src: "assets/projects/azura-rooms.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-rooms-800.webp 800w, assets/projects/azura-rooms.webp 1600w", alt: {"fr": "Plan d'occupation des chambres dans AZURA GRAND.", "en": "Room occupancy plan in AZURA GRAND.", "ar": "مخطط إشغال الغرف في AZURA GRAND."} }
   ],
   fr: { name: "AZURA GRAND — Gestion d'hôtel 4 étoiles", kind: "Prototype ERP / Application métier",
     desc: "Prototype de suite de gestion pour un hôtel quatre étoiles, en un seul fichier HTML qui fonctionne sans connexion.",
@@ -189,7 +189,7 @@ window.PROJECTS = [
     note: "عرض تجريبي ببيانات نموذجية: ليس نظام تسيير فندقي قيد الإنتاج." } },
 
 /* ───────────────────────── Plateformes éducatives ───────────────────────── */
-{ id: "aya", cat: "edu", status: "edu", accent: "#7FC8A9", mark: "AYA",
+{ id: "aya", cat: "edu", status: "edu", accent: "#79C5D5", mark: "AYA",
   tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
     { src: "assets/projects/aya-main.webp", w: 1600, h: 1000, srcset: "assets/projects/aya-main-800.webp 800w, assets/projects/aya-main.webp 1600w", alt: {"fr": "AYA : tableau de bord d'apprentissage avec progression par matière.", "en": "AYA: learning dashboard with progress by subject.", "ar": "AYA: لوحة التعلّم مع التقدم حسب المادة."} },
     { src: "assets/projects/aya-lessons.webp", w: 1600, h: 1000, srcset: "assets/projects/aya-lessons-800.webp 800w, assets/projects/aya-lessons.webp 1600w", alt: {"fr": "AYA : liste des 99 leçons du programme 3AC organisées par matière.", "en": "AYA: list of the 99 lessons of the 3AC programme, organized by subject.", "ar": "AYA: قائمة دروس البرنامج (99 درساً) للثالثة إعدادي مرتبة حسب المادة."} },
@@ -217,7 +217,7 @@ window.PROJECTS = [
     contrib: "تصميم وتطوير مستقل.",
     note: "المواضيع مواد تدريبية مولَّدة وليست نسخاً من امتحانات رسمية. لا يُدّعى أي عدد تلاميذ أو شراكة مؤسساتية أو زبون تجاري." } },
 
-{ id: "ilyass", cat: "edu", status: "edu", accent: "#F0C46B", mark: "ILYASS",
+{ id: "ilyass", cat: "edu", status: "edu", accent: "#79C5D5", mark: "ILYASS",
   tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
     { src: "assets/projects/ilyass-main.webp", w: 1600, h: 1000, srcset: "assets/projects/ilyass-main-800.webp 800w, assets/projects/ilyass-main.webp 1600w", alt: {"fr": "ILYASS : page d'accueil avec accès aux matières et au suivi de progression.", "en": "ILYASS: home page with access to subjects and progress tracking.", "ar": "ILYASS: الصفحة الرئيسية مع الولوج إلى المواد ومتابعة التقدم."} },
     { src: "assets/projects/ilyass-learning.webp", w: 1600, h: 1000, srcset: "assets/projects/ilyass-learning-800.webp 800w, assets/projects/ilyass-learning.webp 1600w", alt: {"fr": "ILYASS : espace d'apprentissage de la langue française.", "en": "ILYASS: French-language learning space.", "ar": "ILYASS: فضاء تعلّم اللغة الفرنسية."} },
@@ -247,43 +247,62 @@ window.PROJECTS = [
     note: "يعتمد التعرف على الكلام والأصوات على الجهاز والمتصفح؛ ولا يتزامن التقدم بين الأجهزة. لا يُدّعى أي عدد تلاميذ أو شراكة مؤسساتية أو زبون تجاري." } },
 
 /* ───────────────────────── Expérience interactive ───────────────────────── */
-{ id: "galactic", cat: "td", status: "interactive", accent: "#8FB4F0", mark: "GALACTIC JOURNEY",
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [],
-  fr: { name: "THE GALACTIC JOURNEY — Observatoire interactif", kind: "Simulation éducative / Application interactive",
-    desc: "Observatoire interactif de l'espace avec un laboratoire de physique et, en phase 7, un module de planification de mission.",
-    purpose: "Explorer des notions d'astronomie et de mécanique orbitale par des calculs interactifs.",
-    tech: "Application web interactive en HTML/JavaScript. Fiche établie d'après le rapport de la phase 7 ; le code source n'a pas été réexaminé pour cette fiche.",
-    feats: ["Estimateur de transfert de Hohmann idéal", "Estimateur de survol hyperbolique sans poussée", "Budget idéal par l'équation de Tsiolkovsky", "Recalcul en direct des paramètres", "Libellés en arabe et en anglais"],
-    contrib: "Conception et développement indépendants, en phases successives.",
-    note: "Les résultats sont des estimations pédagogiques, pas des trajectoires opérationnelles. Les tests dans un navigateur réel n'ont pas été réalisés lors de la phase 7." },
-  en: { name: "THE GALACTIC JOURNEY — Interactive Observatory", kind: "Educational simulation / Interactive app",
-    desc: "Interactive space observatory with a physics laboratory and, in phase 7, a mission-planning module.",
-    purpose: "Explore astronomy and orbital-mechanics concepts through interactive calculations.",
-    tech: "Interactive web application in HTML/JavaScript. Entry written from the phase 7 report; the source code was not re-inspected for this entry.",
-    feats: ["Ideal Hohmann transfer estimator", "Unpowered hyperbolic flyby estimator", "Ideal budget from the Tsiolkovsky rocket equation", "Live recalculation of parameters", "Arabic and English labels"],
-    contrib: "Independent design and development, in successive phases.",
-    note: "Results are educational estimates, not operational trajectories. Real-browser testing was not performed during phase 7." },
-  ar: { name: "THE GALACTIC JOURNEY — مرصد تفاعلي", kind: "محاكاة تعليمية / تطبيق تفاعلي",
-    desc: "مرصد فضائي تفاعلي بمختبر للفيزياء، ووحدة لتخطيط المهمات أُضيفت في المرحلة السابعة.",
-    purpose: "استكشاف مفاهيم الفلك وميكانيكا المدارات عبر حسابات تفاعلية.",
-    tech: "تطبيق ويب تفاعلي بلغتي HTML/JavaScript. أُعدّت هذه البطاقة اعتماداً على تقرير المرحلة السابعة؛ ولم يُعَد فحص الكود المصدري لأجلها.",
-    feats: ["مقدّر لانتقال هوهمان المثالي", "مقدّر للمرور القريب الزائدي دون دفع", "ميزانية مثالية بمعادلة تسيولكوفسكي", "إعادة حساب فورية للمعاملات", "تسميات بالعربية والإنجليزية"],
-    contrib: "تصميم وتطوير مستقل على مراحل متتالية.",
-    note: "النتائج تقديرات تعليمية وليست مسارات تشغيلية. لم تُجرَ اختبارات في متصفح فعلي خلال المرحلة السابعة." } },
+{ id: "galactic", cat: "td", status: "interactive", accent: "#6BA6D9", mark: "GALACTIC JOURNEY",
+  tags: ["JavaScript", "HTML", "CSS", "Three.js"], demo: null, source: null, video: { src: "assets/projects/galactic-demo.mp4", poster: "assets/projects/galactic-poster.jpg" }, shots: [
+    { src: "assets/projects/galactic-observatory.webp", w: 1600, h: 1000, srcset: "assets/projects/galactic-observatory-800.webp 800w, assets/projects/galactic-observatory.webp 1600w", alt: {"fr": "Mode scientifique de THE GALACTIC JOURNEY : orbites képlériennes du Système solaire, liste des corps et panneau de mesure.", "en": "Scientific mode of THE GALACTIC JOURNEY: Keplerian orbits of the Solar System, body list and measurement panel.", "ar": "الوضع العلمي في THE GALACTIC JOURNEY: مدارات كبلرية للنظام الشمسي وقائمة الأجرام ولوحة القياس."} },
+    { src: "assets/projects/galactic-milkyway.webp", w: 1600, h: 1000, srcset: "assets/projects/galactic-milkyway-800.webp 800w, assets/projects/galactic-milkyway.webp 1600w", alt: {"fr": "Mode galactique : le Soleil sur son orbite dans une représentation illustrative de la Voie lactée.", "en": "Galactic mode: the Sun on its orbit within an illustrative view of the Milky Way.", "ar": "الوضع المجري: الشمس على مدارها داخل تمثيل توضيحي لدرب التبانة."} },
+    { src: "assets/projects/galactic-mission.webp", w: 1600, h: 1000, srcset: "assets/projects/galactic-mission-800.webp 800w, assets/projects/galactic-mission.webp 1600w", alt: {"fr": "Onglet de planification de mission de THE GALACTIC JOURNEY.", "en": "Mission-planning tab of THE GALACTIC JOURNEY.", "ar": "تبويب تخطيط المهمات في THE GALACTIC JOURNEY."} }
+  ],
+  fr: { name: "THE GALACTIC JOURNEY — Observatoire infini", kind: "Simulation éducative / Application 3D interactive",
+    desc: "Observatoire 3D interactif du Système solaire et du mouvement du Soleil dans la Voie lactée, avec interface arabe et anglaise.",
+    purpose: "Explorer l'astronomie et la mécanique orbitale par la visualisation et le calcul interactifs.",
+    tech: "Fichier HTML autonome en JavaScript avec Three.js r128 (WebGL), chargé depuis un CDN : la vue 3D demande une connexion Internet.",
+    feats: ["Trois modes : scientifique, exploration, galactique", "Orbites képlériennes avec résolution de l'équation de Kepler", "Planètes, Pluton, la Lune et autres corps, avec recherche", "Mesure, comparaison des orbites et carnet de notes", "Onglets : laboratoire du temps, planification de mission, multi-corps, physique, catalogue, centre de données, sources", "Interface bilingue arabe / anglais"],
+    contrib: "Conception et développement indépendants.",
+    note: "Les captures proviennent de l'application réelle exécutée localement. La représentation de la Voie lactée est illustrative et les résultats sont des estimations pédagogiques, pas des trajectoires opérationnelles." },
+  en: { name: "THE GALACTIC JOURNEY — Infinite Observatory", kind: "Educational simulation / Interactive 3D app",
+    desc: "Interactive 3D observatory of the Solar System and the Sun's motion through the Milky Way, with Arabic and English interface.",
+    purpose: "Explore astronomy and orbital mechanics through interactive visualisation and calculation.",
+    tech: "Standalone HTML file in JavaScript with Three.js r128 (WebGL), loaded from a CDN: the 3D view needs an Internet connection.",
+    feats: ["Three modes: scientific, exploration, galactic", "Keplerian orbits with a Kepler-equation solver", "Planets, Pluto, the Moon and other bodies, with search", "Measurement, orbit comparison and a notebook", "Tabs: time lab, mission planning, multi-body, physics, catalogue, data centre, sources", "Bilingual Arabic / English interface"],
+    contrib: "Independent design and development.",
+    note: "Screenshots come from the real application run locally. The Milky Way view is illustrative and results are educational estimates, not operational trajectories." },
+  ar: { name: "THE GALACTIC JOURNEY — المرصد اللانهائي", kind: "محاكاة تعليمية / تطبيق ثلاثي الأبعاد تفاعلي",
+    desc: "مرصد ثلاثي الأبعاد تفاعلي للنظام الشمسي ولحركة الشمس في درب التبانة، بواجهة عربية وإنجليزية.",
+    purpose: "استكشاف الفلك وميكانيكا المدارات عبر التصور والحساب التفاعلي.",
+    tech: "ملف HTML مستقل بلغة JavaScript مع Three.js r128 (WebGL) يُحمَّل من CDN: العرض ثلاثي الأبعاد يتطلب اتصالاً بالإنترنت.",
+    feats: ["ثلاثة أوضاع: علمي واستكشاف ومجري", "مدارات كبلرية مع حلّ معادلة كبلر", "الكواكب وبلوتو والقمر وأجرام أخرى مع بحث", "القياس ومقارنة المدارات ودفتر ملاحظات", "تبويبات: مختبر الزمن وتخطيط المهمات والأجسام المتعددة والفيزياء والفهرس ومركز البيانات والمصادر", "واجهة ثنائية اللغة عربية / إنجليزية"],
+    contrib: "تصميم وتطوير مستقل.",
+    note: "اللقطات مأخوذة من التطبيق الحقيقي مشغَّلاً محلياً. تمثيل درب التبانة توضيحي، والنتائج تقديرات تعليمية وليست مسارات تشغيلية." } },
 
-/* ───────────────────────── Fiches masquées (aucune pièce justificative fournie) ─────────────────────────
-   SAHAR et GHINA figuraient dans le portfolio d'origine comme simples étiquettes. Le fichier de contexte
-   fourni demande de ne pas les inclure et aucune archive n'a été fournie : elles restent donc masquées.
-   Pour les afficher, passez hidden à false et complétez la fiche d'après les fichiers réels. */
-{ id: "sahar", cat: "edu", status: "edu", accent: "#E58CA5", mark: "SAHAR", hidden: true,
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [],
-  fr: { name: "SAHAR — English Literature & Linguistics Academy", kind: "Technologie éducative", desc: "Plateforme éducative d'anglais (littérature et linguistique).", purpose: "", tech: "", feats: [], contrib: "Conception et développement indépendants.", note: "Fiche à compléter après vérification des fichiers du projet." },
-  en: { name: "SAHAR — English Literature & Linguistics Academy", kind: "Educational technology", desc: "Educational platform for English (literature and linguistics).", purpose: "", tech: "", feats: [], contrib: "Independent design and development.", note: "Entry to be completed after checking the project files." },
-  ar: { name: "SAHAR — English Literature & Linguistics Academy", kind: "تقنية تعليمية", desc: "منصة تعليمية للغة الإنجليزية (الأدب واللسانيات).", purpose: "", tech: "", feats: [], contrib: "تصميم وتطوير مستقل.", note: "بطاقة تُستكمل بعد التحقق من ملفات المشروع." } },
-
-{ id: "ghina", cat: "edu", status: "edu", accent: "#8FB4F0", mark: "GHINA", hidden: true,
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [],
-  fr: { name: "GHINA — Plateforme scientifique 11e année", kind: "Technologie éducative", desc: "Plateforme éducative pour la 11e année, parcours scientifique.", purpose: "", tech: "", feats: [], contrib: "Conception et développement indépendants.", note: "Fiche à compléter après vérification des fichiers du projet." },
-  en: { name: "GHINA — Grade 11 Scientific Platform", kind: "Educational technology", desc: "Educational platform for grade 11, scientific track.", purpose: "", tech: "", feats: [], contrib: "Independent design and development.", note: "Entry to be completed after checking the project files." },
-  ar: { name: "GHINA — منصة السنة 11 العلمية", kind: "تقنية تعليمية", desc: "منصة تعليمية للسنة 11، المسلك العلمي.", purpose: "", tech: "", feats: [], contrib: "تصميم وتطوير مستقل.", note: "بطاقة تُستكمل بعد التحقق من ملفات المشروع." } }
+/* ───────────────────────── INDUSTRIA — prototype logiciel industriel (HTML fourni, analysé) ───────────────────────── */
+{ id: "industria", cat: "proto", status: "proto", accent: "#6BA6D9", mark: "INDUSTRIA",
+  tags: ["JavaScript", "Three.js", "Chart.js", "HTML", "CSS"], demo: "demos/industria/index.html", source: null, video: null, shots: [
+    { src: "assets/projects/industria-machines.webp", w: 1600, h: 1000, srcset: "assets/projects/industria-machines-800.webp 800w, assets/projects/industria-machines.webp 1600w", alt: {"fr": "Tableau des machines d'INDUSTRIA : statut, température, vibrations, heures et santé, avec données simulées.", "en": "INDUSTRIA machines table: status, temperature, vibration, hours and health, with simulated data.", "ar": "جدول الآلات في INDUSTRIA: الحالة والحرارة والاهتزاز وساعات التشغيل والصحة ببيانات محاكاة."} },
+    { src: "assets/projects/industria-production.webp", w: 1600, h: 1000, srcset: "assets/projects/industria-production-800.webp 800w, assets/projects/industria-production.webp 1600w", alt: {"fr": "Module Production d'INDUSTRIA (mode sombre) : ordres de fabrication, avancement et statuts.", "en": "INDUSTRIA production module (dark mode): manufacturing orders, progress and statuses.", "ar": "وحدة الإنتاج في INDUSTRIA (الوضع الداكن): أوامر التصنيع والتقدم والحالات."} },
+    { src: "assets/projects/industria-inventory.webp", w: 1600, h: 1000, srcset: "assets/projects/industria-inventory-800.webp 800w, assets/projects/industria-inventory.webp 1600w", alt: {"fr": "Module Stock d'INDUSTRIA : références, emplacements, seuils minimaux et valorisation.", "en": "INDUSTRIA inventory module: SKUs, locations, minimum levels and valuation.", "ar": "وحدة المخزون في INDUSTRIA: المراجع والمواقع والحدود الدنيا والتقييم."} },
+    { src: "assets/projects/industria-supply.webp", w: 1600, h: 1000, srcset: "assets/projects/industria-supply-800.webp 800w, assets/projects/industria-supply.webp 1600w", alt: {"fr": "Module Chaîne d'approvisionnement d'INDUSTRIA (mode sombre) : commandes fournisseurs et réception.", "en": "INDUSTRIA supply chain module (dark mode): purchase orders and receiving.", "ar": "وحدة سلسلة الإمداد في INDUSTRIA (الوضع الداكن): أوامر الشراء والاستلام."} }
+  ],
+  fr: { name: "INDUSTRIA — The Future of Manufacturing", kind: "Prototype de logiciel industriel / Web 3D",
+    desc: "Prototype interactif d'un logiciel de gestion industrielle avec jumeau numérique 3D d'une usine, fonctionnant avec des données d'exemple.",
+    purpose: "Explorer, dans une seule application web autonome, le suivi de la production, des machines, des stocks, de la maintenance et de la qualité.",
+    tech: "Application HTML/CSS/JavaScript autonome (un seul fichier). Three.js r128 pour la vue 3D du jumeau numérique et Chart.js 4.4.1 pour les graphiques, tous deux chargés depuis un CDN : un accès Internet est nécessaire. Les données sont enregistrées dans le navigateur (localStorage).",
+    feats: ["14 modules : vue d'ensemble, jumeau numérique, production, commandes clients, machines, maintenance, stock, qualité, traçabilité, chaîne d'approvisionnement, analyses, rapports, journal d'audit, paramètres", "Jumeau numérique 3D de lignes de production avec sélection des machines", "Ordres de production, nomenclatures (BOM), stock avec seuils, ordres de maintenance, inspections qualité", "Indicateurs d'exploitation, dont un TRS/OEE estimé, et notifications par niveau de gravité", "Export CSV de certaines listes", "Deux sites de démonstration et interface en français, anglais et arabe (RTL)"],
+    contrib: "Conception et développement indépendants de l'application.",
+    note: "Prototype de démonstration : toutes les données (machines, stocks, commandes) sont des exemples, et les mesures des machines sont simulées. Aucune intégration avec de vrais équipements industriels. La connexion (identifiants et PIN de démonstration 1111 / 2222 / 3333) est uniquement côté navigateur et n'offre aucune sécurité réelle. Une synchronisation serveur optionnelle est tentée seulement si une API est disponible ; sans elle, tout reste local. Aucune capture d'écran n'est incluse : la démo s'ouvre via le bouton ci-dessous." },
+  en: { name: "INDUSTRIA — The Future of Manufacturing", kind: "Industrial software prototype / 3D web",
+    desc: "Interactive prototype of industrial management software with a 3D digital twin of a factory, running on sample data.",
+    purpose: "Explore, in a single standalone web app, production, machine, inventory, maintenance and quality tracking.",
+    tech: "Standalone HTML/CSS/JavaScript application (single file). Three.js r128 powers the 3D digital-twin view and Chart.js 4.4.1 the charts, both loaded from a CDN: an Internet connection is required. Data is stored in the browser (localStorage).",
+    feats: ["14 modules: overview, digital twin, production, customer orders, machines, maintenance, inventory, quality, traceability, supply chain, analytics, reports, audit log, settings", "3D digital twin of production lines with machine selection", "Production orders, bills of materials (BOM), inventory with thresholds, maintenance work orders, quality inspections", "Operational indicators, including an estimated OEE, and severity-based notifications", "CSV export of some lists", "Two demo plants and an interface in French, English and Arabic (RTL)"],
+    contrib: "Independent design and development of the application.",
+    note: "Demonstration prototype: all data (machines, stock, orders) is sample data and machine readings are simulated. There is no integration with real industrial equipment. The sign-in (demo users and PINs 1111 / 2222 / 3333) is browser-side only and provides no real security. Optional server sync is attempted only if an API exists; without it everything stays local. No screenshot is included: the demo opens through the button below." },
+  ar: { name: "INDUSTRIA — The Future of Manufacturing", kind: "نموذج أولي لبرنامج صناعي / ويب ثلاثي الأبعاد",
+    desc: "نموذج أولي تفاعلي لبرنامج إدارة صناعية مع توأم رقمي ثلاثي الأبعاد لمصنع، يعمل ببيانات تجريبية.",
+    purpose: "استكشاف متابعة الإنتاج والآلات والمخزون والصيانة والجودة داخل تطبيق ويب واحد مستقل.",
+    tech: "تطبيق HTML/CSS/JavaScript مستقل (ملف واحد). يستخدم Three.js r128 لعرض التوأم الرقمي ثلاثي الأبعاد وChart.js 4.4.1 للرسوم، وكلاهما يُحمَّل من CDN: الاتصال بالإنترنت مطلوب. تُحفظ البيانات في المتصفح (localStorage).",
+    feats: ["14 وحدة: نظرة عامة، التوأم الرقمي، الإنتاج، طلبات العملاء، الآلات، الصيانة، المخزون، الجودة، التتبع، سلسلة الإمداد، التحليلات، التقارير، سجل التدقيق، الإعدادات", "توأم رقمي ثلاثي الأبعاد لخطوط الإنتاج مع تحديد الآلات", "أوامر الإنتاج وقوائم المواد (BOM) والمخزون مع الحدود الدنيا وأوامر الصيانة وفحوص الجودة", "مؤشرات تشغيلية منها OEE تقديري وإشعارات حسب درجة الخطورة", "تصدير CSV لبعض القوائم", "موقعان تجريبيان وواجهة بالفرنسية والإنجليزية والعربية (RTL)"],
+    contrib: "تصميم وتطوير مستقل للتطبيق.",
+    note: "نموذج تجريبي للعرض: جميع البيانات (الآلات والمخزون والطلبات) بيانات نموذجية، وقراءات الآلات محاكاة. لا يوجد أي ربط بمعدات صناعية حقيقية. تسجيل الدخول (مستخدمون وأرقام PIN تجريبية 1111 / 2222 / 3333) يعمل داخل المتصفح فقط ولا يوفّر أي أمان حقيقي. تُجرى مزامنة اختيارية مع خادم فقط إن وُجدت واجهة API، وبدونها يبقى كل شيء محلياً. لا توجد لقطات شاشة: تُفتح النسخة التجريبية عبر الزر أدناه." }
+},
 ];

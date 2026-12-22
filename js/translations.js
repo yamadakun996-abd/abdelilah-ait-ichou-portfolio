@@ -4,8 +4,9 @@ window.I18N = {
 fr: {
   meta: { title: "Abdelilah Ait Ichou — Développeur web Full-Stack", desc: "Portfolio d'Abdelilah Ait Ichou, développeur web Full-Stack à Tétouan : applications métier, plateformes éducatives et expériences 3D interactives." },
   skip: "Aller au contenu",
-  aria: { menu: "Menu", mainNav: "Navigation principale", lang: "Langue", footNav: "Navigation du pied de page", close: "Fermer", filters: "Filtrer les projets", portrait: "Portrait d'Abdelilah Ait Ichou", gallery: "Captures d'écran du projet" },
-  nav: { home: "Accueil", about: "À propos", skills: "Compétences", exp: "Expérience", projects: "Projets", edu: "Formation", contact: "Contact" },
+  cv: { title: "Télécharger mon CV", meta: "PDF · en français", alt: "Aperçu de la première page du CV" },
+  aria: { menu: "Menu", mainNav: "Navigation principale", skip: "Aller au contenu", lang: "Langue", footNav: "Navigation du pied de page", close: "Fermer", filters: "Filtrer les projets", portrait: "Portrait d'Abdelilah Ait Ichou", gallery: "Captures d'écran du projet" },
+  nav: { menu: "Menu", home: "Accueil", about: "À propos", skills: "Compétences", exp: "Expérience", projects: "Projets", edu: "Formation", contact: "Contact" },
   hero: {
     role: "Développeur web Full-Stack",
     tagline: "Construire des solutions numériques avec du code, de la créativité et de la technologie.",
@@ -13,6 +14,7 @@ fr: {
     meta: "Tétouan, Maroc · Étudiant en IDD à l'EST Tétouan",
     cta1: "Découvrir mes projets", cta2: "Télécharger le CV", cta3: "Me contacter"
   },
+  stats: { projects: "Projets réalisés", techs: "Technologies", langs: "Langues du site" },
   about: {
     title: "À propos",
     p1: "Je suis étudiant en première année d'Informatique et Développement Digital (IDD) à l'EST Tétouan et développeur web Full-Stack indépendant. Je conçois des produits complets, de l'interface à la base de données.",
@@ -22,9 +24,9 @@ fr: {
   skills: { title: "Compétences", groups: [
     { n: "Front-End", d: "Interfaces responsives et interactives.", t: ["HTML5", "CSS3", "JavaScript"] },
     { n: "Back-End", d: "Logique applicative et intégration avec l'interface.", t: ["Python", "Flask"] },
-    { n: "Base de données", d: "Applications pilotées par les données.", t: ["SQL"] },
-    { n: "3D et visualisation", d: "Expériences 3D interactives dans le navigateur.", t: ["Three.js", "WebGL"] },
-    { n: "Pratiques", d: "Ce que je sais livrer de bout en bout.", t: ["Responsive design", "Intégration Front/Back", "Applications hors ligne", "Workflows métier", "UI/UX", "Débogage"] },
+    { n: "Langages", d: "Les langages que j'utilise au quotidien.", t: ["JavaScript", "Python", "SQL"] },
+    { n: "3D et interactif", d: "Expériences 3D interactives dans le navigateur.", t: ["Three.js", "WebGL"] },
+    { n: "Bases de données", d: "Applications pilotées par les données.", t: ["SQL"] },
     { n: "Outils bureautiques", d: "Très bonne maîtrise.", t: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint"] }
   ] },
   exp: {
@@ -39,6 +41,7 @@ fr: {
     title: "Projets",
     lead: "Chaque projet a sa fiche détaillée. Le travail réalisé pour une entreprise réelle, les prototypes de démonstration et les projets personnels sont clairement distingués.",
     all: "Tous",
+    prev: "Projet précédent", next: "Projet suivant",
     cats: { biz: "Application métier", proto: "Prototypes ERP", edu: "Éducation", td: "3D et interactif" },
     status: { real: "Projet indépendant — entreprise réelle", proto: "Prototype de démonstration", edu: "Plateforme éducative", interactive: "Projet interactif" },
     count: { one: "{n} projet affiché", many: "{n} projets affichés" },
@@ -74,8 +77,9 @@ fr: {
 en: {
   meta: { title: "Abdelilah Ait Ichou — Full-Stack Web Developer", desc: "Portfolio of Abdelilah Ait Ichou, Full-Stack web developer in Tétouan, Morocco: business applications, educational platforms and interactive 3D experiences." },
   skip: "Skip to content",
-  aria: { menu: "Menu", mainNav: "Main navigation", lang: "Language", footNav: "Footer navigation", close: "Close", filters: "Filter projects", portrait: "Portrait of Abdelilah Ait Ichou", gallery: "Project screenshots" },
-  nav: { home: "Home", about: "About", skills: "Skills", exp: "Experience", projects: "Projects", edu: "Education", contact: "Contact" },
+  cv: { title: "Download my CV", meta: "PDF · in French", alt: "Preview of the CV first page" },
+  aria: { menu: "Menu", mainNav: "Main navigation", skip: "Skip to content", lang: "Language", footNav: "Footer navigation", close: "Close", filters: "Filter projects", portrait: "Portrait of Abdelilah Ait Ichou", gallery: "Project screenshots" },
+  nav: { menu: "Menu", home: "Home", about: "About", skills: "Skills", exp: "Experience", projects: "Projects", edu: "Education", contact: "Contact" },
   hero: {
     role: "Full-Stack Web Developer",
     tagline: "Building Digital Solutions Through Code, Creativity & Technology.",
@@ -83,6 +87,7 @@ en: {
     meta: "Tétouan, Morocco · IDD student at EST Tétouan",
     cta1: "Explore My Work", cta2: "Download CV", cta3: "Get in touch"
   },
+  stats: { projects: "Projects built", techs: "Technologies", langs: "Site languages" },
   about: {
     title: "About",
     p1: "I am a first-year student in Informatique et Développement Digital (IDD, Computer Science and Digital Development) at EST Tétouan and an independent Full-Stack web developer. I build complete products, from the interface to the database.",
@@ -92,10 +97,10 @@ en: {
   skills: { title: "Skills", groups: [
     { n: "Front-End", d: "Responsive and interactive interfaces.", t: ["HTML5", "CSS3", "JavaScript"] },
     { n: "Back-End", d: "Application logic and integration with the interface.", t: ["Python", "Flask"] },
-    { n: "Database", d: "Database-driven applications.", t: ["SQL"] },
-    { n: "3D and visualization", d: "Interactive 3D experiences in the browser.", t: ["Three.js", "WebGL"] },
-    { n: "Practices", d: "What I can deliver end to end.", t: ["Responsive design", "Front/Back integration", "Offline-capable apps", "Business workflows", "UI/UX", "Debugging"] },
-    { n: "Office applications", d: "Very good proficiency.", t: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint"] }
+    { n: "Languages", d: "The languages I use day to day.", t: ["JavaScript", "Python", "SQL"] },
+    { n: "3D and interactive", d: "Interactive 3D experiences in the browser.", t: ["Three.js", "WebGL"] },
+    { n: "Databases", d: "Database-driven applications.", t: ["SQL"] },
+    { n: "Productivity tools", d: "Very good proficiency.", t: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint"] }
   ] },
   exp: {
     title: "Experience",
@@ -109,6 +114,7 @@ en: {
     title: "Projects",
     lead: "Each project has its own detail view. Work done for a real company, demonstration prototypes and personal projects are clearly separated.",
     all: "All",
+    prev: "Previous project", next: "Next project",
     cats: { biz: "Business application", proto: "ERP prototypes", edu: "Education", td: "3D and interactive" },
     status: { real: "Independent project — real company", proto: "Demonstration prototype", edu: "Educational platform", interactive: "Interactive project" },
     count: { one: "{n} project shown", many: "{n} projects shown" },
@@ -144,8 +150,9 @@ en: {
 ar: {
   meta: { title: "Abdelilah Ait Ichou — مطوّر ويب Full-Stack", desc: "الموقع الشخصي لـ Abdelilah Ait Ichou، مطوّر ويب Full-Stack في تطوان بالمغرب: تطبيقات مهنية، ومنصات تعليمية، وتجارب ثلاثية الأبعاد تفاعلية." },
   skip: "انتقل إلى المحتوى",
-  aria: { menu: "القائمة", mainNav: "التنقل الرئيسي", lang: "اللغة", footNav: "التنقل في أسفل الصفحة", close: "إغلاق", filters: "تصفية المشاريع", portrait: "صورة شخصية لـ Abdelilah Ait Ichou", gallery: "لقطات شاشة المشروع" },
-  nav: { home: "الرئيسية", about: "نبذة", skills: "المهارات", exp: "الخبرة", projects: "المشاريع", edu: "التكوين", contact: "التواصل" },
+  cv: { title: "تحميل سيرتي الذاتية", meta: "PDF · بالفرنسية", alt: "معاينة الصفحة الأولى من السيرة الذاتية" },
+  aria: { menu: "القائمة", mainNav: "التنقل الرئيسي", skip: "انتقل إلى المحتوى", lang: "اللغة", footNav: "التنقل في أسفل الصفحة", close: "إغلاق", filters: "تصفية المشاريع", portrait: "صورة شخصية لـ Abdelilah Ait Ichou", gallery: "لقطات شاشة المشروع" },
+  nav: { menu: "القائمة", home: "الرئيسية", about: "نبذة", skills: "المهارات", exp: "الخبرة", projects: "المشاريع", edu: "التكوين", contact: "التواصل" },
   hero: {
     role: "مطوّر ويب متكامل (Full-Stack)",
     tagline: "أبني حلولاً رقمية بالبرمجة والإبداع والتقنية.",
@@ -153,6 +160,7 @@ ar: {
     meta: "تطوان، المغرب · طالب في تخصص المعلوميات والتطوير الرقمي (IDD) بالمدرسة العليا للتكنولوجيا بتطوان",
     cta1: "استكشف أعمالي", cta2: "تحميل السيرة الذاتية", cta3: "تواصل معي"
   },
+  stats: { projects: "مشروعاً منجزاً", techs: "تقنية", langs: "لغات الموقع" },
   about: {
     title: "نبذة عني",
     p1: "أنا طالب في السنة الأولى بتخصص المعلوميات والتطوير الرقمي (IDD) في المدرسة العليا للتكنولوجيا بتطوان، ومطوّر ويب Full-Stack مستقل. أبني منتجات متكاملة من الواجهة إلى قاعدة البيانات.",
@@ -162,10 +170,10 @@ ar: {
   skills: { title: "المهارات", groups: [
     { n: "الواجهة الأمامية", d: "واجهات متجاوبة وتفاعلية.", t: ["HTML5", "CSS3", "JavaScript"] },
     { n: "الخلفية", d: "منطق التطبيق والربط مع الواجهة.", t: ["Python", "Flask"] },
+    { n: "لغات البرمجة", d: "اللغات التي أستعملها يومياً.", t: ["JavaScript", "Python", "SQL"] },
+    { n: "ثلاثي الأبعاد والتفاعل", d: "تجارب ثلاثية الأبعاد تفاعلية داخل المتصفح.", t: ["Three.js", "WebGL"] },
     { n: "قواعد البيانات", d: "تطبيقات مبنية على البيانات.", t: ["SQL"] },
-    { n: "ثلاثي الأبعاد والتصوير", d: "تجارب ثلاثية الأبعاد تفاعلية داخل المتصفح.", t: ["Three.js", "WebGL"] },
-    { n: "الممارسات", d: "ما أستطيع إنجازه من البداية إلى النهاية.", t: ["تصميم متجاوب", "ربط الواجهة بالخلفية", "تطبيقات تعمل دون اتصال", "مسارات عمل مهنية", "UI/UX", "تصحيح الأخطاء"] },
-    { n: "برامج المكتب", d: "إتقان جيد جداً.", t: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint"] }
+    { n: "أدوات المكتب", d: "إتقان جيد جداً.", t: ["Microsoft Excel", "Microsoft Word", "Microsoft PowerPoint"] }
   ] },
   exp: {
     title: "الخبرة",
@@ -179,6 +187,7 @@ ar: {
     title: "المشاريع",
     lead: "لكل مشروع صفحة تفاصيل خاصة. العمل المنجز لشركة حقيقية، والنماذج التجريبية، والمشاريع الشخصية مفصولة بوضوح.",
     all: "الكل",
+    prev: "المشروع السابق", next: "المشروع التالي",
     cats: { biz: "تطبيق مهني", proto: "نماذج ERP", edu: "التعليم", td: "ثلاثي الأبعاد وتفاعلي" },
     status: { real: "مشروع مستقل — شركة حقيقية", proto: "نموذج تجريبي للعرض", edu: "منصة تعليمية", interactive: "مشروع تفاعلي" },
     count: { one: "عُرض {n} مشروع", many: "عُرض {n} مشاريع" },

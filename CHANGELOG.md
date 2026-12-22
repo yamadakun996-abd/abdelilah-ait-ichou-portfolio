@@ -1,50 +1,25 @@
-# Changelog
+# V6
+- Nouvelle palette : orange profond, ambre, corail, magenta, violet, cyan.
+- Bulles colorées animées en arrière-plan (js/fx.js), halo du pointeur, parallaxe.
+- Bandeau de technologies, compteurs, cartes en verre dépoli avec inclinaison 3D et bordure lumineuse.
+- INDUSTRIA : 4 captures d'écran ajoutées.
+- Respect de prefers-reduced-motion.
 
-## Version 2 — correction CV, captures authentiques, contenu vérifié
-- **IDD** : « Informatique et Développement Digital » partout (CV, FR, EN, AR). Ancienne formulation « Ingénierie… » supprimée. Arabe : « المعلوميات والتطوير الرقمي (IDD) ».
-- **CV** : PDF régénéré (même design, photo conservée, 1 page, texte sélectionnable), expérience VCF désignée « Projet professionnel indépendant », mention explicite qu'il ne s'agit pas d'un emploi salarié. Fichier : `assets/cv/Abdelilah_Ait_Ichou_CV.pdf`.
-- **Captures** : 29 captures authentiques (WebP + variante réduite pour `srcset`) dans `assets/projects/`, issues des projets lancés dans Chromium. `shots[]` renseigné pour 8 projets sur 9 (THE GALACTIC JOURNEY : aucune, source absente). Alt trilingue pour chaque capture.
-- **HUMAN ATLAS** : contribution séparée des ressources tierces (Three.js, Z-Anatomy CC BY-SA 4.0 / BodyParts3D CC BY-SA 2.1 Japon, Anatomy Explorer) ; fonctionnalités vérifiées ; licence des reins (CC BY-NC) signalée comme non confirmée ; aucun modèle redistribué.
-- **VCF** : note précisant que les captures viennent de la version de présentation, sans données.
-- **Statuts** : « Projet indépendant — entreprise réelle » (VCF).
-- **SEO** : `noscript` enrichi, `twitter:title/description`, `knowsAbout`, image de partage `assets/images/og-image.png` (portrait + identité, sans capture de projet), bloc `SITE-URL` et script `tools/apply-site-url.mjs` pour injecter canonical/og:url/og:image/sitemap une fois le domaine connu (aucune URL inventée).
-- **Accessibilité** : noms accessibles des boutons de langue et de la marque alignés sur leur texte visible (axe `label-content-name-mismatch`).
-- Rapports : `docs/TECHNICAL_AUDIT_V2.md`, `docs/QA_REPORT_V2.md`, `docs/PROJECT_INVENTORY.md` ; anciens rapports conservés (`*_V1.md`).
+- V5 lot 2 : compositions de cartes variées, halo au pointeur, hero (coordonnées, dégradé, grille réactive), lien d'évitement trilingue, filtres mobiles défilables, correctif RTL des coordonnées.
+- V5 : palette du brief restaurée ; INDUSTRIA ajouté en 4e position (10 projets, ordre explicite) avec démo incluse ; hero (grille technique) et cartes (entrée échelonnée) ; correctifs thème (404, theme-color).
+# Changelog — v3 (refonte complète)
+- Nouvelle identité « atlas éditorial » (encre/papier/vermillon, serif + mono, polices système, aucune dépendance externe) ; css/rtl.css et css/responsive.css fusionnés dans css/style.css (propriétés logiques => RTL natif).
+- Hero typographique, menu plein écran avec transition circulaire, barre de progression, révélations au scroll (désactivées si prefers-reduced-motion).
+- Projets : grille éditoriale à tailles variées, numérotation, dialogue avec galerie ; THE GALACTIC JOURNEY en premier avec 3 captures réelles (Chromium, fichier fourni exécuté localement).
+- SAHAR et GHINA supprimés complètement (données, docs, README).
+- CV remplacé par Abdelilah_Ait_Ichou_CV_ATS.pdf à assets/cv/Abdelilah_Ait_Ichou_CV.pdf (URL portfolio du PDF = abdelilah.yamadakun996.workers.dev).
+- SEO : canonical, og:url/og:image, twitter large card, sitemap.xml, robots.txt (Sitemap), 404.html trilingue.
+- Passe finale : composition propre à chaque projet (observatoire, registre, repères d'inspection, planche ERP, éducation), dialogue 2 colonnes à galerie collante, À propos éditorial, compétences en registre numéroté, nœud de timeline.
+- V4 : ordre des sections (À propos → Projets → Compétences → Expérience → Formation → Contact) ; 6 groupes de compétences conformes au brief ; navigation projet précédent/suivant (boutons + flèches, inversées en RTL) ; portrait rond visible sur mobile ; nouvelle image OG 1200×630 ; système de couleurs (accent qui change par section, halos ambiants, dégradé sur le nom, barre de progression dégradée, lueur des cartes, grain léger).
+- V4.1 : vidéo réelle de THE GALACTIC JOURNEY ; carte de téléchargement du CV avec aperçu réel ; correction label accessible du logo ; Lighthouse 99–100.
+- V4.2 : nouvelles captures VCF (tableau de bord, bons de livraison, factures, stock) avec données de démonstration fictives ; lien LinkedIn ; note de transparence trilingue.
+- V4.3 : nouvelles captures CAFÉ FLOW PRO / AZURA GRAND / FROST INDUSTRY ; intensité des couleurs réglée (32 %) ; correction du CLS du hero ; _headers (cache + sécurité) et DEPLOY.md (déploiement et retour arrière).
 
-## Version 1 (reprise de l'original)
-Version livrée = reprise du portfolio d'origine (conservé tel quel dans le ZIP d'origine). Architecture inchangée : HTML/CSS/JS vanilla, mêmes fichiers, mêmes sections, même palette.
-
-## Corrections de bugs
-- **Dialogue projet** : `aria-labelledby="mTitle"` pointait vers un élément inexistant. Le titre `<h2 id="mTitle">` est maintenant dans le squelette HTML et rempli à l'ouverture. Focus rendu au bouton du projet à la fermeture (retrouvé par `data-project` même si la grille a été reconstruite), Échap natif, clic sur le fond, défilement de la page bloqué, repli sans `showModal`. Le contenu est reconstruit à chaque changement de langue.
-- **Cartes projet** : `<button>` contenant `<h3>/<p>/<div>` (HTML invalide). Remplacé par `<article>` + `<h3><button>` dont le lien étendu rend toute la carte cliquable.
-- **Portrait** : image masquée jusqu'à son chargement ; initiales conservées sinon ; texte alternatif traduit ; aucune fausse photo.
-- **CV** : le bouton pointait vers un fichier absent. Il est masqué sauf si le fichier existe (mode `auto`) ; configurable (`cv.enabled`).
-- **Formulaire** : validation personnalisée (champs requis, e-mail), messages liés aux champs (`aria-describedby`, `aria-invalid`), zone d'état `role="status"`, retours à la ligne supprimés de l'objet, saut de ligne `CRLF` dans le corps, seuil de longueur du lien `mailto:`, bouton « Copier le message », données conservées, message « ouvert » et non « envoyé ».
-- **Menu mobile** : fermeture sur Échap (focus rendu au bouton), clic extérieur et passage en desktop ; libellé du bouton traduit ; icône en croix.
-- **Langue** : `localStorage` accepté seulement pour `fr|en|ar` (avant : `"constructor"`, `"__proto__"` passaient le test). Titre de page et description mis à jour selon la langue.
-- **Filtres** : boutons non reconstruits au clic (le focus clavier était perdu) ; annonce du nombre de projets affichés.
-- **Contraste** : accent RESTO OS éclairci (4,4 → 5,5:1) ; focus visible sur les champs ; cibles tactiles ≥ 44 px en mobile.
-
-## Contenu (exactitude)
-- Projets : les groupes « ERP » et « Éducation » sont séparés en fiches individuelles, d'après les fichiers de référence (fonctionnalités réelles de chaque démo, langue de l'interface, stockage local, mention « données d'exemple »). Ajout de **THE GALACTIC JOURNEY** (d'après son rapport de phase 7 uniquement).
-- Catégories : `Applications métier` (VCF seul), `Prototypes ERP`, `Éducation`, `3D et interactif`. Badge de statut sur chaque fiche.
-- HUMAN ATLAS : seuls les modèles 3D de base sont crédités à Z-Anatomy (CC BY-SA 4.0) ; le reste de l’application est présenté comme travail personnel (précisé par le propriétaire). Mention que Three.js est chargé via CDN.
-- VCF : fonctionnalités alignées sur les modules de la présentation ; mention qu'aucune capture/donnée n'est publiée (confidentialité).
-- Formation : « en cours » conservé (confirmé par le CV fourni).
-- Expérience : phrase précisant « développeur indépendant », sans emploi salarié ni mise en production affirmés.
-- Compétences : ajout du groupe « Outils bureautiques » (Excel, Word, PowerPoint — très bonne maîtrise) ; « accessibles » retiré de la description Front-End (non démontré pour les projets).
-- Arabe : correction « طالب في تطوير الرقمي » → « طالب في التطوير الرقمي ».
-- **SAHAR et GHINA** : retirés de l'affichage (voir `docs/TECHNICAL_AUDIT.md`), conservés en `hidden: true`.
-
-## Améliorations
-- Hero : ligne de contexte (lieu, formation), 2e bouton « Me contacter ».
-- Galerie de captures (une ou plusieurs, miniatures, ratio 16:10 fixe, `alt` trilingue, `srcset` optionnel, repli sur visuel générique), vidéo optionnelle.
-- Liens démo/source traduits, rendus seulement pour de vraies URL https.
-- Puces techniques en `dir="auto"` (noms latins corrects dans la page arabe).
-- Propriétés CSS logiques ; `100svh`; `overflow-x: clip`.
-- SEO : méta robots, Open Graph (sans `og:url`/`og:image` inventés), JSON-LD `Person` (données vérifiées), `robots.txt`, `<noscript>`.
-- Code JS réécrit lisible (l'original était compact sur peu de lignes), CSS réparti dans les 3 fichiers prévus.
-
-## Supprimé
-- Champ `subs` des projets groupés et son CSS (remplacés par des fiches individuelles).
-- Note visiteur « Captures d'écran à ajouter dans assets/projects/ » (message de développeur), remplacée par une mention honnête.
+## Final (2026-12-22)
+- Palette V4 restaurée, effets néon, bulles, halo du pointeur et inclinaison 3D supprimés, README corrigé.
+- INDUSTRIA : couleurs alignées, captures refaites (1600×1000 / 800×500), Digital Twin et mode sombre testés.

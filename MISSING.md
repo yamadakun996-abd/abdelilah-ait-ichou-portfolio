@@ -1,0 +1,4 @@
+- Liens démo/code publics (hors INDUSTRIA, démo locale) ; GitHub (aucun fourni).
+- INDUSTRIA : captures prises sur la démo locale (Machines, Production, Stock, Chaîne d'approvisionnement). Les vues avec graphiques Chart.js/Three.js ne sont pas incluses (CDN requis lors de la capture).
+- Galactic, Human Atlas et INDUSTRIA chargent Three.js (et Chart.js pour INDUSTRIA) depuis des CDN : Internet requis pour la 3D.
+- Revue sur appareils réels, Firefox et Safari : non faite.

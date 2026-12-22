@@ -7,7 +7,9 @@
   /* ───────── Données et état ───────── */
   const SITE = window.SITE || {};
   const I18N = window.I18N || {};
-  const PROJECTS = (window.PROJECTS || []).filter((p) => !p.hidden);
+  const ORDER = ["galactic", "vcf", "atlas", "industria", "cafeflow", "restoos", "frost", "azura", "aya", "ilyass"];
+  const ACCENTS = ["#6BA6D9", "#79C5D5", "#6BA6D9", "#6BA6D9", "#79C5D5", "#79C5D5"];
+  const PROJECTS = (window.PROJECTS || []).filter((p) => !p.hidden).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   const LANGS = ["fr", "en", "ar"];
   const DEFAULT_LANG = "fr";
   const STORE_KEY = "lang";
@@ -29,7 +31,7 @@
   const get = (o, path) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
   const fmt = (str, vars) => String(str).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m));
   const isLang = (v) => typeof v === "string" && LANGS.indexOf(v) !== -1 && Object.prototype.hasOwnProperty.call(I18N, v);
-  const isHttpUrl = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
+  const isHttpUrl = (u) => typeof u === "string" && /^(https?:\/\/|demos\/[\w./-]+$)/i.test(u);
   const T = () => I18N[state.lang];
 
   function el(tag, cls, text) {
@@ -73,6 +75,8 @@
     const og = $('meta[property="og:title"]');
     if (og) og.setAttribute("content", t.meta.title);
 
+    const cvi = $("#cvImg");
+    if (cvi && t.cv) cvi.alt = t.cv.alt;
     const portrait = $("#portraitImg");
     if (portrait && !portrait.hidden) portrait.alt = t.aria.portrait;
   }
@@ -129,7 +133,7 @@
       if (!isHttpUrl(url)) return;
       const li = el("li");
       li.id = "contactSocial";
-      const a = el("a", null, url.replace(/^https?:\/\//i, "").replace(/\/$/, ""));
+      const a = el("a", null, url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, ""));
       a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
       li.append(el("span", null, name.charAt(0).toUpperCase() + name.slice(1)), a);
       list.append(li);
@@ -181,10 +185,12 @@
     const t = T().projects;
     const list = PROJECTS.filter((p) => state.filter === "all" || p.cat === state.filter);
 
-    $("#projGrid").replaceChildren(...list.map((p) => {
+    $("#projGrid").replaceChildren(...list.map((p, i) => {
       const x = p[state.lang] || p.fr;
       const card = el("article", "card");
-      card.style.setProperty("--a", p.accent);
+      card.style.setProperty("--a", p.accent || ACCENTS[PROJECTS.indexOf(p) % ACCENTS.length]);
+      card.style.setProperty("--i", i);
+      card.dataset.id = p.id;
 
       const body = el("div", "body");
       const h = el("h3");
@@ -272,6 +278,7 @@
     const t = T().projects;
 
     $("#modal").style.setProperty("--a", p.accent);
+    $("#modal").dataset.id = p.id;
     $("#mKind").textContent = x.kind;
     $("#mTitle").textContent = x.name; // #mTitle est le titre accessible du dialogue (aria-labelledby)
 
@@ -318,6 +325,18 @@
       w.append(row);
     }
     if (x.note) w.append(el("p", "note", x.note));
+    if (PROJECTS.length > 1) {
+      const idx = PROJECTS.findIndex((q) => q.id === p.id);
+      const pn = el("div", "pn");
+      [[-1, t.prev, "pn-prev"], [1, t.next, "pn-next"]].forEach(([d, label, cls]) => {
+        const q = PROJECTS[(idx + d + PROJECTS.length) % PROJECTS.length];
+        const b = el("button", "btn " + cls, label + " — " + (q[state.lang] || q.fr).name.split(" — ")[0]);
+        b.type = "button";
+        b.addEventListener("click", () => { state.openId = q.id; state.shot = 0; fillDialog(); $("#modal").scrollTop = 0; const nb = $("." + cls); if (nb) nb.focus(); });
+        pn.append(b);
+      });
+      w.append(pn);
+    }
     $("#mBody").replaceChildren(w);
   }
 
@@ -357,6 +376,13 @@
   function setupDialog() {
     const m = $("#modal");
     $("#mClose").addEventListener("click", closeDialog);
+    m.addEventListener("keydown", (e) => {
+      if (!m.open || (e.key !== "ArrowLeft" && e.key !== "ArrowRight") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      const rtl = document.documentElement.dir === "rtl";
+      const next = (e.key === "ArrowRight") !== rtl;
+      const b = $(next ? ".pn-next" : ".pn-prev", m);
+      if (b) { e.preventDefault(); b.click(); }
+    });
     m.addEventListener("close", afterClose); // couvre Échap (natif) et la fermeture programmatique
     m.addEventListener("click", (e) => {
       if (e.target !== m) return;
@@ -379,6 +405,7 @@
 
     function setMenu(open, restoreFocus) {
       menu.classList.toggle("open", open);
+      document.documentElement.style.overflow = open ? "hidden" : "";
       burger.setAttribute("aria-expanded", String(open));
       if (!open && restoreFocus) burger.focus();
     }
@@ -414,6 +441,11 @@
   }
 
   /* ───────── CV et portrait (ressources optionnelles) ───────── */
+  function showCard(file) {
+    const c = $("#cvCard");
+    if (c) { c.href = file; c.hidden = false; }
+  }
+
   function setupCv() {
     const btn = $("#cvBtn");
     const cfg = SITE.cv;
@@ -423,14 +455,14 @@
     btn.hidden = true;
     if (!file || mode === false) return;
     btn.href = file;
-    if (mode === true) { btn.hidden = false; return; }
+    if (mode === true) { btn.hidden = false; showCard(file); return; }
 
     // Mode « auto » : on ne montre le bouton que si le fichier existe réellement. Impossible à vérifier en file://.
     if (!/^https?:$/.test(location.protocol)) return;
     const looksLikeFile = (r) => r.ok && !/text\/html/i.test(r.headers.get("content-type") || "");
     fetch(file, { method: "HEAD", cache: "no-cache" })
       .then((r) => (r.status === 405 || r.status === 501 ? fetch(file, { cache: "no-cache" }) : r))
-      .then((r) => { if (looksLikeFile(r)) btn.hidden = false; })
+      .then((r) => { if (looksLikeFile(r)) { btn.hidden = false; showCard(file); } })
       .catch(() => { /* fichier absent : le bouton reste masqué */ });
   }
 
@@ -579,4 +611,41 @@
   }
 
   init();
+
+  /* ───────── Progression et révélations (désactivées si mouvement réduit) ───────── */
+  function setupMotion() {
+    const bar = $("#progress");
+    let tick = false;
+    const upd = () => { tick = false; const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; bar.style.setProperty("--p", max > 0 ? (h.scrollTop / max).toFixed(4) : 0); };
+    window.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const items = $$("section > .wrap > h2, .skill, .timeline, .edu, .two > *, .langlist, .filters");
+    if (reduce || !("IntersectionObserver" in window)) return;
+    items.forEach((n) => n.classList.add("rv"));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    items.forEach((n) => io.observe(n));
+  }
+  function setupTheme() {
+    if (!("IntersectionObserver" in window)) return;
+    const root = document.documentElement;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) root.dataset.sec = e.target.id; }), { rootMargin: "-45% 0px -50% 0px" });
+    $$("main section").forEach((s) => io.observe(s));
+  }
+  setupMotion();
+  setupTheme();
+  /* ───────── Éclairage au pointeur : cartes et grille du hero (souris uniquement) ───────── */
+  function setupPointer() {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0, ev = null;
+    const run = () => {
+      raf = 0;
+      const c = ev.target.closest && ev.target.closest(".card");
+      if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", (ev.clientX - r.left) + "px"); c.style.setProperty("--my", (ev.clientY - r.top) + "px"); }
+      const hero = $(".hero");
+      if (hero && ev.clientY < hero.getBoundingClientRect().bottom) { const r = hero.getBoundingClientRect(); hero.style.setProperty("--hx", ((ev.clientX - r.left) / r.width * 100).toFixed(1) + "%"); hero.style.setProperty("--hy", ((ev.clientY - r.top) / r.height * 100).toFixed(1) + "%"); }
+    };
+    document.addEventListener("pointermove", (e) => { ev = e; if (!raf) raf = requestAnimationFrame(run); }, { passive: true });
+  }
+  setupPointer();
+
 })();

@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://abdelilah.yamadakun996.workers.dev/sitemap.xml
