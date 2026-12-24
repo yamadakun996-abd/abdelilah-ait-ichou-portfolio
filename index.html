@@ -98,6 +98,11 @@
     <li><b data-count="3" id="stLangs">0</b><span data-i18n="stats.langs"></span></li>
   </ul>
 </div>
+<section id="case"><div class="wrap">
+<h2 data-l="Étude de cas : VCF|Case study: VCF|دراسة حالة: VCF"></h2>
+<p data-l="La Vinaigrerie Continentale de Fès produit du vinaigre et des sauces, dont la mayonnaise. J'ai développé son ERP, utilisé chaque jour.|Vinaigrerie Continentale de Fès makes vinegar and sauces, including mayonnaise. I built its ERP, used every day.|تنتج Vinaigrerie Continentale de Fès الخل والصلصات مثل المايونيز. طورت لها نظام ERP يُستعمل يومياً."></p>
+<video src="assets/projects/vcf-tour.mp4" poster="assets/projects/vcf-dashboard.webp" controls muted playsinline preload="none"></video>
+<div class="cols"><div><h3 data-l="Avant|Before|قبل"></h3><p data-l="Excel et papier, informations dispersées et un directeur face au désordre.|Excel and paper, scattered information and a manager dealing with disorder.|Excel وأوراق، ومعلومات مشتتة، وفوضى يواجهها المدير."></p></div><div><h3 data-l="La solution|The solution|الحل"></h3><p data-l="Une seule application pour tous les bons, imprimés directement, et le rôle de chaque employé.|One application for every voucher, printed directly, with each employee's role.|تطبيق واحد لكل les bons، تُطبع منه مباشرة، مع دور وتعاملات كل عامل."></p></div><div><h3 data-l="Résultat|Result|النتيجة"></h3><p data-l="Un travail quotidien plus simple et une meilleure productivité.|Simpler daily work and better productivity.|عمل يومي أسهل وإنتاجية أفضل."></p></div></div></div></section>
 <section id="about" aria-labelledby="aboutTitle"><div class="wrap">
   <h2 id="aboutTitle" data-i18n="about.title"></h2>
   <div class="two"><div><p data-i18n="about.p1"></p><p data-i18n="about.p2"></p></div><ul class="chips" id="interests"></ul></div>
@@ -109,6 +114,7 @@
   <p class="sr-only" id="projCount" role="status" aria-live="polite"></p>
   <div class="grid" id="projGrid"></div>
 </div></section>
+<section id="services"><div class="wrap"><h2 data-l="Ce que je peux faire pour vous|What I can do for you|ماذا أقدم لك؟"></h2><div class="cols"><div><h3 data-l="Applications de gestion|Management apps|تطبيقات التسيير"></h3><p data-l="Ventes, stock, bons et rôles.|Sales, stock, vouchers and roles.|المبيعات والمخزون والبونات والأدوار."></p></div><div><h3 data-l="Plateformes éducatives|Learning platforms|منصات تعليمية"></h3><p data-l="Cours et exercices, même hors ligne.|Lessons and exercises, even offline.|دروس وتمارين، حتى دون إنترنت."></p></div><div><h3 data-l="Sites et 3D|Websites and 3D|مواقع وتجارب 3D"></h3><p data-l="Des interfaces web interactives.|Interactive web interfaces.|واجهات ويب تفاعلية."></p></div></div><a class="btn primary" href="https://wa.me/212621777129" target="_blank" rel="noopener">WhatsApp</a></div></section>
 <section id="skills" aria-labelledby="skillsTitle"><div class="wrap"><h2 id="skillsTitle" data-i18n="skills.title"></h2><div class="skills" id="skillsGrid"></div></div></section>
 
 
@@ -149,8 +155,8 @@
     </div>
     <form id="form" novalidate>
       <div class="field"><label for="fName" data-i18n="contact.name"></label><input id="fName" name="name" autocomplete="name" maxlength="120" required aria-describedby="eName"><p class="err" id="eName" hidden></p></div>
-      <div class="field"><label for="fMail" data-i18n="contact.mail"></label><input id="fMail" name="mail" type="email" autocomplete="email" maxlength="200" required aria-describedby="eMail"><p class="err" id="eMail" hidden></p></div>
-      <div class="field"><label for="fMsg" data-i18n="contact.msg"></label><textarea id="fMsg" name="msg" rows="5" required aria-describedby="eMsg"></textarea><p class="err" id="eMsg" hidden></p></div>
+      <div class="field"><label for="fMail" data-i18n="contact.mail"></label><input id="fMail" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="eMail"><p class="err" id="eMail" hidden></p></div>
+      <div class="field"><label for="fMsg" data-i18n="contact.msg"></label><textarea id="fMsg" name="message" rows="5" required aria-describedby="eMsg"></textarea><p class="err" id="eMsg" hidden></p></div>
       <div class="actions tight"><button class="btn primary" type="submit" data-i18n="contact.send"></button><button class="btn" type="button" id="copyBtn" hidden data-i18n="contact.copy"></button></div>
       <p class="status" id="formStatus" role="status" aria-live="polite"></p>
       <p class="muted small" data-i18n="contact.note"></p>
@@ -178,5 +184,8 @@
 <script src="js/projects.js"></script>
 <script src="js/main.js"></script>
 <script src="js/fx.js" defer></script>
+<script>
+(()=>{const f=()=>{const i={fr:0,en:1,ar:2}[document.documentElement.lang]||0;document.querySelectorAll("[data-l]").forEach(e=>e.textContent=e.dataset.l.split("|")[i])};f();new MutationObserver(f).observe(document.documentElement,{attributeFilter:["lang"]})})();
+</script>
 </body>
 </html>

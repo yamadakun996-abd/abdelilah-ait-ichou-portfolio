@@ -7,7 +7,7 @@
   /* ───────── Données et état ───────── */
   const SITE = window.SITE || {};
   const I18N = window.I18N || {};
-  const ORDER = ["galactic", "vcf", "atlas", "industria", "cafeflow", "restoos", "frost", "azura", "aya", "ilyass"];
+  const ORDER = ["vcf", "atlas", "galactic", "industria", "cafeflow", "restoos", "frost", "azura", "nexus", "aya", "ilyass"];
   const ACCENTS = ["#6BA6D9", "#79C5D5", "#6BA6D9", "#6BA6D9", "#79C5D5", "#79C5D5"];
   const PROJECTS = (window.PROJECTS || []).filter((p) => !p.hidden).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   const LANGS = ["fr", "en", "ar"];
@@ -207,6 +207,7 @@
       more.setAttribute("aria-hidden", "true");
 
       body.append(el("span", "cat", x.kind), h, el("span", "badge", t.status[p.status] || ""), el("p", null, x.desc), tags, more);
+      if (p.demo) { const d = el("a", "try", t.demo); d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; body.append(d); }
       card.append(cardThumb(p), body);
       return card;
     }));
@@ -314,7 +315,7 @@
       section(t.video, fig);
     }
 
-    const links = [[t.demo, p.demo], [t.source, p.source]].filter(([, u]) => isHttpUrl(u));
+    const links = [[t.demo, p.demo], [t.source, p.source]].filter(([, u]) => u && (isHttpUrl(u) || u.startsWith("demos/")));
     if (links.length) {
       const row = el("div", "actions");
       links.forEach(([label, url]) => {
@@ -552,9 +553,13 @@
       const { url, plain } = buildMessage();
       state.message = plain;
       copyBtn.hidden = false;
-      if (url.length > MAX_MAILTO_LENGTH) { setStatus("tooLong"); return; }
-      launch(url);
-      setStatus("opened"); // « ouvert », jamais « envoyé » : seul l'utilisateur peut envoyer l'e-mail
+      const send = form.querySelector("[type=submit]");
+      send.disabled = true; setStatus("sending");
+      fetch("https://formspree.io/f/mljnoywb", { method: "POST", headers: { Accept: "application/json" },
+        body: new FormData(form) })
+        .then((r) => { if (!r.ok) throw 0; form.reset(); copyBtn.hidden = true; setStatus("sent"); })
+        .catch(() => setStatus("failed"))
+        .finally(() => { send.disabled = false; }); // « ouvert », jamais « envoyé » : seul l'utilisateur peut envoyer l'e-mail
     });
 
     copyBtn.addEventListener("click", () => {

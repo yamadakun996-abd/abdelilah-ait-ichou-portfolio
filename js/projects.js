@@ -15,7 +15,7 @@ window.PROJECTS = [
 
 /* ───────────────────────── VCF — travail pour une entreprise réelle ───────────────────────── */
 { id: "vcf", cat: "biz", status: "real", accent: "#79C5D5", mark: "VCF",
-  tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "SQL"], demo: null, source: null, video: null, shots: [
+  tags: ["Python", "Flask", "HTML", "CSS", "JavaScript", "SQL"], demo: null, source: "https://github.com/yamadakun996-abd/VCF_ERP", video: null, shots: [
     { src: "assets/projects/vcf-dashboard.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-dashboard-800.webp 800w, assets/projects/vcf-dashboard.webp 1600w", alt: {"fr": "Tableau de bord de VCF avec données de démonstration fictives : indicateurs, alertes de stock et graphiques.", "en": "VCF dashboard with fictitious demo data: indicators, stock alerts and charts.", "ar": "لوحة القيادة في VCF ببيانات تجريبية وهمية: مؤشرات وتنبيهات المخزون ومخططات."} },
     { src: "assets/projects/vcf-delivery.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-delivery-800.webp 800w, assets/projects/vcf-delivery.webp 1600w", alt: {"fr": "Module Bons de livraison de VCF : liste filtrable, statuts et actions (données de démonstration).", "en": "VCF delivery notes module: filterable list, statuses and actions (demo data).", "ar": "وحدة سندات التسليم في VCF: قائمة قابلة للتصفية والحالات والإجراءات (بيانات تجريبية)."} },
     { src: "assets/projects/vcf-invoices.webp", w: 1600, h: 1000, srcset: "assets/projects/vcf-invoices-800.webp 800w, assets/projects/vcf-invoices.webp 1600w", alt: {"fr": "Module Facture de VCF avec des factures de démonstration.", "en": "VCF invoices module with demo invoices.", "ar": "وحدة الفواتير في VCF بفواتير تجريبية."} },
@@ -45,7 +45,7 @@ window.PROJECTS = [
 
 /* ───────────────────────── HUMAN ATLAS ───────────────────────── */
 { id: "atlas", cat: "td", status: "interactive", accent: "#79C5D5", mark: "HUMAN ATLAS",
-  tags: ["JavaScript", "Three.js", "WebGL"], demo: null, source: null, video: null, shots: [
+  tags: ["JavaScript", "Three.js", "WebGL"], demo: "demos/atlas/index.html", source: null, video: null, shots: [
     { src: "assets/projects/human-atlas-main.webp", w: 1440, h: 900, srcset: "assets/projects/human-atlas-main-720.webp 720w, assets/projects/human-atlas-main.webp 1440w", alt: {"fr": "HUMAN ATLAS : visualiseur 3D du corps humain avec la bibliothèque des systèmes, l'inspecteur de structure et les indicateurs pédagogiques simulés.", "en": "HUMAN ATLAS: 3D viewer of the human body with the systems library, the structure inspector and simulated educational indicators.", "ar": "HUMAN ATLAS: عارض ثلاثي الأبعاد لجسم الإنسان مع مكتبة الأجهزة ومفتش البنية ومؤشرات تعليمية محاكاة."} },
     { src: "assets/projects/human-atlas-skeleton.webp", w: 1440, h: 900, srcset: "assets/projects/human-atlas-skeleton-720.webp 720w, assets/projects/human-atlas-skeleton.webp 1440w", alt: {"fr": "HUMAN ATLAS : couche du squelette affichée seule après désactivation des autres systèmes.", "en": "HUMAN ATLAS: skeleton layer displayed alone after switching off the other systems.", "ar": "HUMAN ATLAS: طبقة الهيكل العظمي معروضة وحدها بعد إيقاف بقية الأجهزة."} },
     { src: "assets/projects/human-atlas-encyclopedia.webp", w: 1440, h: 900, srcset: "assets/projects/human-atlas-encyclopedia-720.webp 720w, assets/projects/human-atlas-encyclopedia.webp 1440w", alt: {"fr": "HUMAN ATLAS : encyclopédie de 112 entrées avec recherche en arabe, anglais et latin et filtres par système.", "en": "HUMAN ATLAS: 112-entry encyclopedia with Arabic, English and Latin search and system filters.", "ar": "HUMAN ATLAS: موسوعة من 112 مدخلاً مع بحث بالعربية والإنجليزية واللاتينية ومرشحات حسب الجهاز."} }
@@ -74,7 +74,7 @@ window.PROJECTS = [
 
 /* ───────────────────────── Prototypes ERP (démonstrations, pas des déploiements) ───────────────────────── */
 { id: "cafeflow", cat: "proto", status: "proto", accent: "#79C5D5", mark: "CAFÉ FLOW PRO",
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
+  tags: ["JavaScript", "HTML", "CSS"], demo: "demos/cafeflow/index.html", source: null, video: null, shots: [
     { src: "assets/projects/cafeflow-dashboard.webp", w: 1600, h: 1000, srcset: "assets/projects/cafeflow-dashboard-800.webp 800w, assets/projects/cafeflow-dashboard.webp 1600w", alt: {"fr": "Tableau de bord de CAFÉ FLOW PRO : indicateurs du jour, répartition des commandes et ventes de la semaine.", "en": "CAFÉ FLOW PRO dashboard: daily indicators, order breakdown and weekly sales.", "ar": "لوحة القيادة في CAFÉ FLOW PRO: مؤشرات اليوم وتوزيع الطلبات ومبيعات الأسبوع."} },
     { src: "assets/projects/cafeflow-pos.webp", w: 1600, h: 1000, srcset: "assets/projects/cafeflow-pos-800.webp 800w, assets/projects/cafeflow-pos.webp 1600w", alt: {"fr": "Nouvelle vente dans l'écran POS de CAFÉ FLOW PRO : produits, panier et total.", "en": "POS screen of CAFÉ FLOW PRO: products, cart and total.", "ar": "شاشة نقطة البيع في CAFÉ FLOW PRO: المنتجات والسلة والمجموع."} },
     { src: "assets/projects/cafeflow-tables.webp", w: 1600, h: 1000, srcset: "assets/projects/cafeflow-tables-800.webp 800w, assets/projects/cafeflow-tables.webp 1600w", alt: {"fr": "Plan des tables et des commandes en cours dans CAFÉ FLOW PRO.", "en": "Table plan and open orders in CAFÉ FLOW PRO.", "ar": "مخطط الطاولات والطلبات الجارية في CAFÉ FLOW PRO."} },
@@ -103,7 +103,7 @@ window.PROJECTS = [
     note: "نموذج تجريبي للعرض ببيانات نموذجية: ليس نشراً تجارياً." } },
 
 { id: "restoos", cat: "proto", status: "proto", accent: "#6BA6D9", mark: "RESTO OS",
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
+  tags: ["JavaScript", "HTML", "CSS"], demo: "demos/restoos/index.html", source: null, video: null, shots: [
     { src: "assets/projects/resto-os-main.webp", w: 1600, h: 1000, srcset: "assets/projects/resto-os-main-800.webp 800w, assets/projects/resto-os-main.webp 1600w", alt: {"fr": "RESTO OS : tableau de bord du restaurant (données d'exemple).", "en": "RESTO OS: restaurant dashboard (sample data).", "ar": "RESTO OS: لوحة قيادة المطعم (بيانات نموذجية)."} },
     { src: "assets/projects/resto-os-pos.webp", w: 1600, h: 1000, srcset: "assets/projects/resto-os-pos-800.webp 800w, assets/projects/resto-os-pos.webp 1600w", alt: {"fr": "RESTO OS : caisse (POS) avec le menu et une commande en cours.", "en": "RESTO OS: point of sale with the menu and an order in progress.", "ar": "RESTO OS: نقطة البيع مع القائمة وطلب قيد الإعداد."} },
     { src: "assets/projects/resto-os-tables.webp", w: 1600, h: 1000, srcset: "assets/projects/resto-os-tables-800.webp 800w, assets/projects/resto-os-tables.webp 1600w", alt: {"fr": "RESTO OS : gestion des tables et des réservations.", "en": "RESTO OS: table and reservation management.", "ar": "RESTO OS: تسيير الطاولات والحجوزات."} },
@@ -132,7 +132,7 @@ window.PROJECTS = [
     note: "نموذج تجريبي للعرض ببيانات نموذجية: ليس نشراً تجارياً." } },
 
 { id: "frost", cat: "proto", status: "proto", accent: "#79C5D5", mark: "FROST INDUSTRY",
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
+  tags: ["JavaScript", "HTML", "CSS"], demo: "demos/frost/index.html", source: null, video: null, shots: [
     { src: "assets/projects/frost-dashboard.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-dashboard-800.webp 800w, assets/projects/frost-dashboard.webp 1600w", alt: {"fr": "Vue d'ensemble de FROST INDUSTRY : ventes, stock et indicateurs de production.", "en": "FROST INDUSTRY overview: sales, stock and production indicators.", "ar": "نظرة عامة على FROST INDUSTRY: المبيعات والمخزون ومؤشرات الإنتاج."} },
     { src: "assets/projects/frost-production.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-production-800.webp 800w, assets/projects/frost-production.webp 1600w", alt: {"fr": "Module Production de FROST INDUSTRY.", "en": "Production module of FROST INDUSTRY.", "ar": "وحدة التصنيع والإنتاج في FROST INDUSTRY."} },
     { src: "assets/projects/frost-stock.webp", w: 1600, h: 1000, srcset: "assets/projects/frost-stock-800.webp 800w, assets/projects/frost-stock.webp 1600w", alt: {"fr": "Stock et entrepôts dans FROST INDUSTRY.", "en": "Stock and warehouses in FROST INDUSTRY.", "ar": "المخزون والمستودعات في FROST INDUSTRY."} },
@@ -161,7 +161,7 @@ window.PROJECTS = [
     note: "عرض تجريبي ببيانات نموذجية ودون خادم: ليس نظام ERP إنتاجياً ولا نشراً تجارياً." } },
 
 { id: "azura", cat: "proto", status: "proto", accent: "#6BA6D9", mark: "AZURA GRAND",
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
+  tags: ["JavaScript", "HTML", "CSS"], demo: "demos/azura/index.html", source: null, video: null, shots: [
     { src: "assets/projects/azura-dashboard.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-dashboard-800.webp 800w, assets/projects/azura-dashboard.webp 1600w", alt: {"fr": "Tableau de bord de AZURA GRAND : occupation, revenus et alertes de l'hôtel.", "en": "AZURA GRAND dashboard: occupancy, revenue and hotel alerts.", "ar": "لوحة القيادة في AZURA GRAND: الإشغال والإيرادات وتنبيهات الفندق."} },
     { src: "assets/projects/azura-reservations.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-reservations-800.webp 800w, assets/projects/azura-reservations.webp 1600w", alt: {"fr": "Module Réservations et réception de AZURA GRAND.", "en": "Reservations and front-desk module of AZURA GRAND.", "ar": "وحدة الحجوزات والاستقبال في AZURA GRAND."} },
     { src: "assets/projects/azura-rooms.webp", w: 1600, h: 1000, srcset: "assets/projects/azura-rooms-800.webp 800w, assets/projects/azura-rooms.webp 1600w", alt: {"fr": "Plan d'occupation des chambres dans AZURA GRAND.", "en": "Room occupancy plan in AZURA GRAND.", "ar": "مخطط إشغال الغرف في AZURA GRAND."} }
@@ -190,7 +190,7 @@ window.PROJECTS = [
 
 /* ───────────────────────── Plateformes éducatives ───────────────────────── */
 { id: "aya", cat: "edu", status: "edu", accent: "#79C5D5", mark: "AYA",
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
+  tags: ["JavaScript", "HTML", "CSS"], demo: "demos/aya/index.html", source: null, video: null, shots: [
     { src: "assets/projects/aya-main.webp", w: 1600, h: 1000, srcset: "assets/projects/aya-main-800.webp 800w, assets/projects/aya-main.webp 1600w", alt: {"fr": "AYA : tableau de bord d'apprentissage avec progression par matière.", "en": "AYA: learning dashboard with progress by subject.", "ar": "AYA: لوحة التعلّم مع التقدم حسب المادة."} },
     { src: "assets/projects/aya-lessons.webp", w: 1600, h: 1000, srcset: "assets/projects/aya-lessons-800.webp 800w, assets/projects/aya-lessons.webp 1600w", alt: {"fr": "AYA : liste des 99 leçons du programme 3AC organisées par matière.", "en": "AYA: list of the 99 lessons of the 3AC programme, organized by subject.", "ar": "AYA: قائمة دروس البرنامج (99 درساً) للثالثة إعدادي مرتبة حسب المادة."} },
     { src: "assets/projects/aya-exam.webp", w: 1600, h: 1000, srcset: "assets/projects/aya-exam-800.webp 800w, assets/projects/aya-exam.webp 1600w", alt: {"fr": "AYA : sujet d'examen généré, avec en-tête, consignes et minuteur.", "en": "AYA: generated exam paper with header, instructions and timer.", "ar": "AYA: موضوع امتحان مولَّد بترويسة وتعليمات ومؤقت."} }
@@ -218,7 +218,7 @@ window.PROJECTS = [
     note: "المواضيع مواد تدريبية مولَّدة وليست نسخاً من امتحانات رسمية. لا يُدّعى أي عدد تلاميذ أو شراكة مؤسساتية أو زبون تجاري." } },
 
 { id: "ilyass", cat: "edu", status: "edu", accent: "#79C5D5", mark: "ILYASS",
-  tags: ["JavaScript", "HTML", "CSS"], demo: null, source: null, video: null, shots: [
+  tags: ["JavaScript", "HTML", "CSS"], demo: "demos/ilyass/index.html", source: null, video: null, shots: [
     { src: "assets/projects/ilyass-main.webp", w: 1600, h: 1000, srcset: "assets/projects/ilyass-main-800.webp 800w, assets/projects/ilyass-main.webp 1600w", alt: {"fr": "ILYASS : page d'accueil avec accès aux matières et au suivi de progression.", "en": "ILYASS: home page with access to subjects and progress tracking.", "ar": "ILYASS: الصفحة الرئيسية مع الولوج إلى المواد ومتابعة التقدم."} },
     { src: "assets/projects/ilyass-learning.webp", w: 1600, h: 1000, srcset: "assets/projects/ilyass-learning-800.webp 800w, assets/projects/ilyass-learning.webp 1600w", alt: {"fr": "ILYASS : espace d'apprentissage de la langue française.", "en": "ILYASS: French-language learning space.", "ar": "ILYASS: فضاء تعلّم اللغة الفرنسية."} },
     { src: "assets/projects/ilyass-french-lab.webp", w: 1600, h: 1000, srcset: "assets/projects/ilyass-french-lab-800.webp 800w, assets/projects/ilyass-french-lab.webp 1600w", alt: {"fr": "ILYASS : laboratoire de français avec le cahier d'écriture des lettres.", "en": "ILYASS: French lab with the letter-writing notebook.", "ar": "ILYASS: مختبر الفرنسية مع دفتر كتابة الحروف."} },
@@ -248,7 +248,7 @@ window.PROJECTS = [
 
 /* ───────────────────────── Expérience interactive ───────────────────────── */
 { id: "galactic", cat: "td", status: "interactive", accent: "#6BA6D9", mark: "GALACTIC JOURNEY",
-  tags: ["JavaScript", "HTML", "CSS", "Three.js"], demo: null, source: null, video: { src: "assets/projects/galactic-demo.mp4", poster: "assets/projects/galactic-poster.jpg" }, shots: [
+  tags: ["JavaScript", "HTML", "CSS", "Three.js"], demo: "demos/galactic/index.html", source: null, video: { src: "assets/projects/galactic-demo.mp4", poster: "assets/projects/galactic-poster.jpg" }, shots: [
     { src: "assets/projects/galactic-observatory.webp", w: 1600, h: 1000, srcset: "assets/projects/galactic-observatory-800.webp 800w, assets/projects/galactic-observatory.webp 1600w", alt: {"fr": "Mode scientifique de THE GALACTIC JOURNEY : orbites képlériennes du Système solaire, liste des corps et panneau de mesure.", "en": "Scientific mode of THE GALACTIC JOURNEY: Keplerian orbits of the Solar System, body list and measurement panel.", "ar": "الوضع العلمي في THE GALACTIC JOURNEY: مدارات كبلرية للنظام الشمسي وقائمة الأجرام ولوحة القياس."} },
     { src: "assets/projects/galactic-milkyway.webp", w: 1600, h: 1000, srcset: "assets/projects/galactic-milkyway-800.webp 800w, assets/projects/galactic-milkyway.webp 1600w", alt: {"fr": "Mode galactique : le Soleil sur son orbite dans une représentation illustrative de la Voie lactée.", "en": "Galactic mode: the Sun on its orbit within an illustrative view of the Milky Way.", "ar": "الوضع المجري: الشمس على مدارها داخل تمثيل توضيحي لدرب التبانة."} },
     { src: "assets/projects/galactic-mission.webp", w: 1600, h: 1000, srcset: "assets/projects/galactic-mission-800.webp 800w, assets/projects/galactic-mission.webp 1600w", alt: {"fr": "Onglet de planification de mission de THE GALACTIC JOURNEY.", "en": "Mission-planning tab of THE GALACTIC JOURNEY.", "ar": "تبويب تخطيط المهمات في THE GALACTIC JOURNEY."} }
@@ -306,3 +306,7 @@ window.PROJECTS = [
     note: "نموذج تجريبي للعرض: جميع البيانات (الآلات والمخزون والطلبات) بيانات نموذجية، وقراءات الآلات محاكاة. لا يوجد أي ربط بمعدات صناعية حقيقية. تسجيل الدخول (مستخدمون وأرقام PIN تجريبية 1111 / 2222 / 3333) يعمل داخل المتصفح فقط ولا يوفّر أي أمان حقيقي. تُجرى مزامنة اختيارية مع خادم فقط إن وُجدت واجهة API، وبدونها يبقى كل شيء محلياً. لا توجد لقطات شاشة: تُفتح النسخة التجريبية عبر الزر أدناه." }
 },
 ];
+
+window.PROJECTS.push({"id": "nexus", "cat": "proto", "status": "proto", "accent": "#6BA6D9", "mark": "NEXUS", "tags": ["JavaScript", "HTML", "CSS"], "demo": "demos/nexus/index.html", "source": null, "video": null, "shots": [{"src":"assets/projects/nexus-main.webp","w":1366,"h":800,"alt":{"fr":"Tableau de bord NEXUS","en":"NEXUS dashboard","ar":"لوحة قيادة NEXUS"}}], "fr": {"kind": "Prototype ERP / Entreprise", "name": "NEXUS ENTERPRISE — Opérations d'entreprise", "desc": "Prototype d'application de pilotage des opérations d'entreprise.", "goal": "Prototype d'application de pilotage des opérations d'entreprise.", "tech": "HTML, CSS, JavaScript", "feats": [], "role": "", "note": ""}, "en": {"kind": "ERP prototype / Business", "name": "NEXUS ENTERPRISE — Corporate operations", "desc": "Prototype application for running corporate operations.", "goal": "Prototype application for running corporate operations.", "tech": "HTML, CSS, JavaScript", "feats": [], "role": "", "note": ""}, "ar": {"kind": "نموذج ERP / تطبيق أعمال", "name": "NEXUS ENTERPRISE — عمليات الشركة", "desc": "نموذج تطبيق لتدبير عمليات الشركة.", "goal": "نموذج تطبيق لتدبير عمليات الشركة.", "tech": "HTML, CSS, JavaScript", "feats": [], "role": "", "note": ""}});
+/* Attribution anatomie */
+window.PROJECTS.forEach(p=>{if(p.id==="atlas")["fr","en","ar"].forEach(l=>{p[l].note=(p[l].note||"")+" — 3D anatomy data: Z-Anatomy (CC BY-SA 4.0)."})});

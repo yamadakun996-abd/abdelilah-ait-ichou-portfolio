@@ -14,5 +14,5 @@ window.SITE = {
   // Portrait : déposez la photo réelle ici ; sinon les initiales s'affichent. null = pas de photo.
   portrait: "assets/images/portrait.jpg",
 
-  social: { linkedin: "https://www.linkedin.com/in/abdelilah-ait-ichou-580791456" } // ex: { github: "https://github.com/..." } — uniquement des URLs réelles
+  social: { github: "https://github.com/yamadakun996-abd", linkedin: "https://www.linkedin.com/in/abdelilah-ait-ichou-580791456" } // ex: { github: "https://github.com/..." } — uniquement des URLs réelles
 };
